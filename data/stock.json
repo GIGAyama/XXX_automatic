@@ -1,51 +1,51 @@
 {
-  "generatedAt": "2026-11-22T18:36:21.627Z",
-  "generatedAtJst": "2026-11-23 03:36 JST",
-  "weekId": "2026-W49",
+  "generatedAt": "2026-11-29T19:24:15.095Z",
+  "generatedAtJst": "2026-11-30 04:24 JST",
+  "weekId": "2026-W50",
   "posts": [
     {
-      "id": "stock-2026-W49-1",
+      "id": "stock-2026-W50-1",
       "date": "",
       "weekday": "",
       "slot": "stock",
       "slotLabel": "予備",
       "hour": 0,
       "minute": 0,
-      "theme": "insight",
-      "themeLabel": "教育×AIの気づき",
-      "repo": "Qalc",
-      "body": "当てずっぽうの連打を防ぐ判定をAIと組んで気づいたこと。最短の文字数で即座に誤答判定し、直後0.4秒の入力を受け流す作りにしました。数打ちゃ当たるの入力を減らし、画面の前で一呼吸置いて計算を確かめる習慣に繋がればと考えています。",
+      "theme": "pain",
+      "themeLabel": "困りごと→解決",
+      "repo": "Keisan-Card",
+      "body": "外部の通信を一切使わない作りにしました。\n学期末の帯タイムで一斉に開いたとき、学校のフィルタリングで画面が真っ白になるトラブルを防ぐためです。約206KBに収めたので、一度読み込めば途中で電波が途切れても計算練習を最後までやり切れます。",
       "hook": "reason",
       "hashtags": [
         "算数",
-        "計算学習",
+        "小学1年生",
         "GIGAスクール"
       ],
-      "url": "https://qalc.giga-school.com/",
+      "url": "https://keisan-card.giga-school.com/",
       "steps": [
         {
           "kind": "main",
           "label": "本文",
-          "text": "当てずっぽうの連打を防ぐ判定をAIと組んで気づいたこと。最短の文字数で即座に誤答判定し、直後0.4秒の入力を受け流す作りにしました。数打ちゃ当たるの入力を減らし、画面の前で一呼吸置いて計算を確かめる習慣に繋がればと考えています。\n\n#算数 #計算学習 #GIGAスクール",
-          "weightedLength": 254
+          "text": "外部の通信を一切使わない作りにしました。\n学期末の帯タイムで一斉に開いたとき、学校のフィルタリングで画面が真っ白になるトラブルを防ぐためです。約206KBに収めたので、一度読み込めば途中で電波が途切れても計算練習を最後までやり切れます。\n\n#算数 #小学1年生 #GIGAスクール",
+          "weightedLength": 262
         },
         {
           "kind": "link",
           "label": "リンクの返信",
-          "text": "アプリはこちらです。ブラウザで開くだけで使えます。\nhttps://qalc.giga-school.com/",
-          "weightedLength": 74
+          "text": "こちらで公開しています。無料で、そのまま授業で使えます。\nhttps://keisan-card.giga-school.com/",
+          "weightedLength": 80
         }
       ],
-      "text": "当てずっぽうの連打を防ぐ判定をAIと組んで気づいたこと。最短の文字数で即座に誤答判定し、直後0.4秒の入力を受け流す作りにしました。数打ちゃ当たるの入力を減らし、画面の前で一呼吸置いて計算を確かめる習慣に繋がればと考えています。\n\n#算数 #計算学習 #GIGAスクール",
-      "media": "media/Qalc-card.png",
-      "weightedLength": 254,
+      "text": "外部の通信を一切使わない作りにしました。\n学期末の帯タイムで一斉に開いたとき、学校のフィルタリングで画面が真っ白になるトラブルを防ぐためです。約206KBに収めたので、一度読み込めば途中で電波が途切れても計算練習を最後までやり切れます。\n\n#算数 #小学1年生 #GIGAスクール",
+      "media": "media/Keisan-Card-card.png",
+      "weightedLength": 262,
       "alternatives": [],
       "pickedBy": null,
       "pickReason": null,
       "reprise": null
     },
     {
-      "id": "stock-2026-W49-2",
+      "id": "stock-2026-W50-2",
       "date": "",
       "weekday": "",
       "slot": "stock",
@@ -55,202 +55,38 @@
       "theme": "intro",
       "themeLabel": "アプリ紹介",
       "repo": "Typa",
-      "body": "給食の配膳を待つわずか3分のすきま時間。途中で終わると消えてしまうドリルでは手が出しにくい場面があります。そこで作ったのが、ホーム画面もスタートもなくすぐ打てるタイピングです。10秒でやめても打った分だけ確実に記録が残ると思います。",
-      "hook": "scene",
+      "body": "給食の配膳を待つ3分間、開いてすぐ練習できます。\nChromebookを開いた瞬間に練習画面が出て、数問打って閉じても打った分だけ自動で端末に残ります。1回完走しなくても記録が消えないので、学期末のわずかなすきま時間にぴったりだと思います。",
+      "hook": "number",
       "hashtags": [
         "タイピング",
         "Chromebook",
-        "GIGAスクール"
+        "情報教育"
       ],
       "url": "https://typa.giga-school.com/",
       "steps": [
         {
           "kind": "main",
           "label": "本文",
-          "text": "給食の配膳を待つわずか3分のすきま時間。途中で終わると消えてしまうドリルでは手が出しにくい場面があります。そこで作ったのが、ホーム画面もスタートもなくすぐ打てるタイピングです。10秒でやめても打った分だけ確実に記録が残ると思います。\n\n#タイピング #Chromebook #GIGAスクール",
-          "weightedLength": 268
+          "text": "給食の配膳を待つ3分間、開いてすぐ練習できます。\nChromebookを開いた瞬間に練習画面が出て、数問打って閉じても打った分だけ自動で端末に残ります。1回完走しなくても記録が消えないので、学期末のわずかなすきま時間にぴったりだと思います。\n\n#タイピング #Chromebook #情報教育",
+          "weightedLength": 262
         },
         {
           "kind": "link",
           "label": "リンクの返信",
-          "text": "実物はこちらです。インストールは要りません。\nhttps://typa.giga-school.com/",
-          "weightedLength": 68
-        }
-      ],
-      "text": "給食の配膳を待つわずか3分のすきま時間。途中で終わると消えてしまうドリルでは手が出しにくい場面があります。そこで作ったのが、ホーム画面もスタートもなくすぐ打てるタイピングです。10秒でやめても打った分だけ確実に記録が残ると思います。\n\n#タイピング #Chromebook #GIGAスクール",
-      "media": "media/Typa-card.png",
-      "weightedLength": 268,
-      "alternatives": [],
-      "pickedBy": null,
-      "pickReason": null,
-      "reprise": null
-    },
-    {
-      "id": "stock-2026-W49-3",
-      "date": "",
-      "weekday": "",
-      "slot": "stock",
-      "slotLabel": "予備",
-      "hour": 0,
-      "minute": 0,
-      "theme": "tips",
-      "themeLabel": "使い方Tips",
-      "repo": "tsubomi-learning",
-      "body": "冬の教室では実物のつぼみを用意できず困っていました。いまはデジタルカードで開花後の姿を隠しておき、予想させてからめくる使い方をしています。教科書と同じ「とい」と「こたえ」の文型が、画像と音声で無理なく結びつくようになると思います。",
-      "hook": "confess",
-      "hashtags": [
-        "国語",
-        "小1",
-        "デジタルカード"
-      ],
-      "url": "https://tsubomi-learning.giga-school.com/",
-      "steps": [
-        {
-          "kind": "main",
-          "label": "本文",
-          "text": "冬の教室では実物のつぼみを用意できず困っていました。いまはデジタルカードで開花後の姿を隠しておき、予想させてからめくる使い方をしています。教科書と同じ「とい」と「こたえ」の文型が、画像と音声で無理なく結びつくようになると思います。\n\n#国語 #小1 #デジタルカード",
-          "weightedLength": 258
-        },
-        {
-          "kind": "link",
-          "label": "リンクの返信",
-          "text": "こちらで公開しています。無料で、そのまま授業で使えます。\nhttps://tsubomi-learning.giga-school.com/",
-          "weightedLength": 80
-        }
-      ],
-      "text": "冬の教室では実物のつぼみを用意できず困っていました。いまはデジタルカードで開花後の姿を隠しておき、予想させてからめくる使い方をしています。教科書と同じ「とい」と「こたえ」の文型が、画像と音声で無理なく結びつくようになると思います。\n\n#国語 #小1 #デジタルカード",
-      "media": "media/tsubomi-learning-card.png",
-      "weightedLength": 258,
-      "alternatives": [],
-      "pickedBy": null,
-      "pickReason": null,
-      "reprise": null
-    },
-    {
-      "id": "stock-2026-W49-4",
-      "date": "",
-      "weekday": "",
-      "slot": "stock",
-      "slotLabel": "予備",
-      "hour": 0,
-      "minute": 0,
-      "theme": "pain",
-      "themeLabel": "困りごと→解決",
-      "repo": "Treasure_Words",
-      "body": "調べ学習で言葉を検索したあと、ノートに残せていますか。以前は画面で意味を引いても一回きりで終わっていました。いまは気になった言葉をマイたからばこに保存して、一文作文に使う流れにしています。集めた語彙が表現につながると考えています。",
-      "hook": "question",
-      "hashtags": [
-        "国語",
-        "語彙学習",
-        "小学校"
-      ],
-      "url": "https://treasure-words.giga-school.com/",
-      "steps": [
-        {
-          "kind": "main",
-          "label": "本文",
-          "text": "調べ学習で言葉を検索したあと、ノートに残せていますか。以前は画面で意味を引いても一回きりで終わっていました。いまは気になった言葉をマイたからばこに保存して、一文作文に使う流れにしています。集めた語彙が表現につながると考えています。\n\n#国語 #語彙学習 #小学校",
-          "weightedLength": 255
-        },
-        {
-          "kind": "link",
-          "label": "リンクの返信",
-          "text": "使ってみたい方はこちらからどうぞ。登録は要りません。\nhttps://treasure-words.giga-school.com/",
+          "text": "使ってみたい方はこちらからどうぞ。登録は要りません。\nhttps://typa.giga-school.com/",
           "weightedLength": 76
         }
       ],
-      "text": "調べ学習で言葉を検索したあと、ノートに残せていますか。以前は画面で意味を引いても一回きりで終わっていました。いまは気になった言葉をマイたからばこに保存して、一文作文に使う流れにしています。集めた語彙が表現につながると考えています。\n\n#国語 #語彙学習 #小学校",
-      "media": "media/Treasure_Words-card.png",
-      "weightedLength": 255,
+      "text": "給食の配膳を待つ3分間、開いてすぐ練習できます。\nChromebookを開いた瞬間に練習画面が出て、数問打って閉じても打った分だけ自動で端末に残ります。1回完走しなくても記録が消えないので、学期末のわずかなすきま時間にぴったりだと思います。\n\n#タイピング #Chromebook #情報教育",
+      "media": "media/Typa-card.png",
+      "weightedLength": 262,
       "alternatives": [],
       "pickedBy": null,
       "pickReason": null,
       "reprise": null
     },
     {
-      "id": "stock-2026-W49-5",
-      "date": "",
-      "weekday": "",
-      "slot": "stock",
-      "slotLabel": "予備",
-      "hour": 0,
-      "minute": 0,
-      "theme": "intro",
-      "themeLabel": "アプリ紹介",
-      "repo": "word_basket",
-      "body": "紙のカードは片付けで毎回復活に5分。いまは1台の画面を囲んで遊べるWebしりとりを使っています。向かいの人の手札が自動で反転し、言葉が出ないときはパスや自動更新で止まりません。雨の日の学級レクで手軽に語彙を広げられると思います。",
-      "hook": "contrast",
-      "hashtags": [
-        "しりとり",
-        "小学校国語",
-        "学級レク"
-      ],
-      "url": "https://word-basket.giga-school.com/",
-      "steps": [
-        {
-          "kind": "main",
-          "label": "本文",
-          "text": "紙のカードは片付けで毎回復活に5分。いまは1台の画面を囲んで遊べるWebしりとりを使っています。向かいの人の手札が自動で反転し、言葉が出ないときはパスや自動更新で止まりません。雨の日の学級レクで手軽に語彙を広げられると思います。\n\n#しりとり #小学校国語 #学級レク",
-          "weightedLength": 256
-        },
-        {
-          "kind": "link",
-          "label": "リンクの返信",
-          "text": "アプリはこちらです。ブラウザで開くだけで使えます。\nhttps://word-basket.giga-school.com/",
-          "weightedLength": 74
-        }
-      ],
-      "text": "紙のカードは片付けで毎回復活に5分。いまは1台の画面を囲んで遊べるWebしりとりを使っています。向かいの人の手札が自動で反転し、言葉が出ないときはパスや自動更新で止まりません。雨の日の学級レクで手軽に語彙を広げられると思います。\n\n#しりとり #小学校国語 #学級レク",
-      "media": "media/word_basket-card.png",
-      "weightedLength": 256,
-      "alternatives": [],
-      "pickedBy": null,
-      "pickReason": null,
-      "reprise": null
-    },
-    {
-      "id": "stock-2026-W49-6",
-      "date": "",
-      "weekday": "",
-      "slot": "stock",
-      "slotLabel": "予備",
-      "hour": 0,
-      "minute": 0,
-      "theme": "howto",
-      "themeLabel": "教材づくりの小ネタ",
-      "repo": "Homework_barcordreader",
-      "body": "朝の確認に追われる10分間を、出席番号の入力で減らす工夫。児童が画面で宿題と今の気分を選ぶだけで記録できます。提出率20%未満の日は宿題なしの日と自動判定させました。未提出の集計ズレがなくなり、毎朝の負担が軽くなると思います。",
-      "hook": "number",
-      "hashtags": [
-        "宿題提出",
-        "健康観察",
-        "校務DX"
-      ],
-      "url": "https://homework-barcordreader.giga-school.com/",
-      "steps": [
-        {
-          "kind": "main",
-          "label": "本文",
-          "text": "朝の確認に追われる10分間を、出席番号の入力で減らす工夫。児童が画面で宿題と今の気分を選ぶだけで記録できます。提出率20%未満の日は宿題なしの日と自動判定させました。未提出の集計ズレがなくなり、毎朝の負担が軽くなると思います。\n\n#宿題提出 #健康観察 #校務DX",
-          "weightedLength": 250
-        },
-        {
-          "kind": "link",
-          "label": "リンクの返信",
-          "text": "実物はこちらです。インストールは要りません。\nhttps://homework-barcordreader.giga-school.com/",
-          "weightedLength": 68
-        }
-      ],
-      "text": "朝の確認に追われる10分間を、出席番号の入力で減らす工夫。児童が画面で宿題と今の気分を選ぶだけで記録できます。提出率20%未満の日は宿題なしの日と自動判定させました。未提出の集計ズレがなくなり、毎朝の負担が軽くなると思います。\n\n#宿題提出 #健康観察 #校務DX",
-      "media": "media/Homework_barcordreader-card.png",
-      "weightedLength": 250,
-      "alternatives": [],
-      "pickedBy": null,
-      "pickReason": null,
-      "reprise": null
-    },
-    {
-      "id": "stock-2026-W49-7",
+      "id": "stock-2026-W50-4",
       "date": "",
       "weekday": "",
       "slot": "stock",
@@ -259,80 +95,80 @@
       "minute": 0,
       "theme": "update",
       "themeLabel": "アップデート報告",
-      "repo": "Reversi",
-      "body": "キーボードのTab移動を、置けるマスだけに絞りました。64マスすべてを順に回ると、休み時間の数分では操作が追いつかないからです。置ける場所だけ白く光ってフォーカスが当たるように直し、低学年でも迷わず対戦に参加しやすくなると考えています。",
+      "repo": "Gamification",
+      "body": "児童の入力データを端末内に14日間残す仕様に直しました。\n学期末の忙しい時期に、通信が切れたり誤って前の画面に戻ったりして、振り返りの文章が消えてしまうのを防ぐためです。書き直しの負担を減らし、日々の小さな成長の記録を確実に拾えます。",
       "hook": "reason",
       "hashtags": [
-        "リバーシ",
-        "Chromebook",
-        "休み時間"
+        "学習ログ",
+        "振り返り",
+        "学級経営"
       ],
-      "url": "https://reversi.giga-school.com/",
+      "url": "https://gamification.giga-school.com/",
       "steps": [
         {
           "kind": "main",
           "label": "本文",
-          "text": "キーボードのTab移動を、置けるマスだけに絞りました。64マスすべてを順に回ると、休み時間の数分では操作が追いつかないからです。置ける場所だけ白く光ってフォーカスが当たるように直し、低学年でも迷わず対戦に参加しやすくなると考えています。\n\n#リバーシ #Chromebook #休み時間",
-          "weightedLength": 264
+          "text": "児童の入力データを端末内に14日間残す仕様に直しました。\n学期末の忙しい時期に、通信が切れたり誤って前の画面に戻ったりして、振り返りの文章が消えてしまうのを防ぐためです。書き直しの負担を減らし、日々の小さな成長の記録を確実に拾えます。\n\n#学習ログ #振り返り #学級経営",
+          "weightedLength": 262
         },
         {
           "kind": "link",
           "label": "リンクの返信",
-          "text": "こちらで公開しています。無料で、そのまま授業で使えます。\nhttps://reversi.giga-school.com/",
-          "weightedLength": 80
+          "text": "実物はこちらです。インストールは要りません。\nhttps://gamification.giga-school.com/",
+          "weightedLength": 68
         }
       ],
-      "text": "キーボードのTab移動を、置けるマスだけに絞りました。64マスすべてを順に回ると、休み時間の数分では操作が追いつかないからです。置ける場所だけ白く光ってフォーカスが当たるように直し、低学年でも迷わず対戦に参加しやすくなると考えています。\n\n#リバーシ #Chromebook #休み時間",
-      "media": "media/Reversi-card.png",
-      "weightedLength": 264,
+      "text": "児童の入力データを端末内に14日間残す仕様に直しました。\n学期末の忙しい時期に、通信が切れたり誤って前の画面に戻ったりして、振り返りの文章が消えてしまうのを防ぐためです。書き直しの負担を減らし、日々の小さな成長の記録を確実に拾えます。\n\n#学習ログ #振り返り #学級経営",
+      "media": "media/Gamification-card.png",
+      "weightedLength": 262,
       "alternatives": [],
       "pickedBy": null,
       "pickReason": null,
       "reprise": null
     },
     {
-      "id": "stock-2026-W49-8",
+      "id": "stock-2026-W50-5",
       "date": "",
       "weekday": "",
       "slot": "stock",
       "slotLabel": "予備",
       "hour": 0,
       "minute": 0,
-      "theme": "tips",
-      "themeLabel": "使い方Tips",
-      "repo": "Music-production_studio",
-      "body": "音楽の授業の最初、下の3段だけを塗らせる場面。音符の読み書きが苦手でも、ドラムのリズム打ちなら迷わず音を重ねられます。ブラウザ上で自動保存されるので、保存忘れで消える心配もありません。曲づくりのハードルを下げられると考えています。",
+      "theme": "pain",
+      "themeLabel": "困りごと→解決",
+      "repo": "Quarto",
+      "body": "お楽しみ会のゲームで、細かいコマを床に落として探す場面。\n準備も片付けも大変なので、1台のタブレットを2人で囲んで遊べるようにしました。相手に渡すコマを自分が選ぶルールなので、画面を交互に回しながら教室の机の上で対話がしっかり生まれます。",
       "hook": "scene",
       "hashtags": [
-        "音楽教育",
-        "作曲",
-        "プログラミング教育"
+        "ボードゲーム",
+        "学級経営",
+        "お楽しみ会"
       ],
-      "url": "https://music-production-studio.giga-school.com/",
+      "url": "https://quarto.giga-school.com/",
       "steps": [
         {
           "kind": "main",
           "label": "本文",
-          "text": "音楽の授業の最初、下の3段だけを塗らせる場面。音符の読み書きが苦手でも、ドラムのリズム打ちなら迷わず音を重ねられます。ブラウザ上で自動保存されるので、保存忘れで消える心配もありません。曲づくりのハードルを下げられると考えています。\n\n#音楽教育 #作曲 #プログラミング教育",
-          "weightedLength": 266
+          "text": "お楽しみ会のゲームで、細かいコマを床に落として探す場面。\n準備も片付けも大変なので、1台のタブレットを2人で囲んで遊べるようにしました。相手に渡すコマを自分が選ぶルールなので、画面を交互に回しながら教室の机の上で対話がしっかり生まれます。\n\n#ボードゲーム #学級経営 #お楽しみ会",
+          "weightedLength": 272
         },
         {
           "kind": "link",
           "label": "リンクの返信",
-          "text": "使ってみたい方はこちらからどうぞ。登録は要りません。\nhttps://music-production-studio.giga-school.com/",
-          "weightedLength": 76
+          "text": "こちらで公開しています。無料で、そのまま授業で使えます。\nhttps://quarto.giga-school.com/",
+          "weightedLength": 80
         }
       ],
-      "text": "音楽の授業の最初、下の3段だけを塗らせる場面。音符の読み書きが苦手でも、ドラムのリズム打ちなら迷わず音を重ねられます。ブラウザ上で自動保存されるので、保存忘れで消える心配もありません。曲づくりのハードルを下げられると考えています。\n\n#音楽教育 #作曲 #プログラミング教育",
-      "media": "media/Music-production_studio-card.png",
-      "weightedLength": 266,
+      "text": "お楽しみ会のゲームで、細かいコマを床に落として探す場面。\n準備も片付けも大変なので、1台のタブレットを2人で囲んで遊べるようにしました。相手に渡すコマを自分が選ぶルールなので、画面を交互に回しながら教室の机の上で対話がしっかり生まれます。\n\n#ボードゲーム #学級経営 #お楽しみ会",
+      "media": "media/Quarto-card.png",
+      "weightedLength": 272,
       "alternatives": [],
       "pickedBy": null,
       "pickReason": null,
       "reprise": null
     },
     {
-      "id": "stock-2026-W49-9",
+      "id": "stock-2026-W50-6",
       "date": "",
       "weekday": "",
       "slot": "stock",
@@ -341,73 +177,196 @@
       "minute": 0,
       "theme": "making",
       "themeLabel": "開発の裏側",
-      "repo": "MIRAI-Passport",
-      "body": "児童用アカウントの登録作業で、授業が10分遅れていました。そこでGoogleログインを不要にし、名前を入力するだけで開ける設計にしました。サーバー契約なしのGASで動くため費用もかかりません。印刷の手間なく自由進度学習が進むと思います。",
-      "hook": "confess",
+      "repo": "MIRAI-Compass",
+      "body": "ライブラリをすべて自前で持たせる構造にしました。\n自治体の回線制限で外部読み込みが止まるのを防ぐためです。自由進度学習で子どもが自分で立てた計画を進める際、途中で止まらずにSOSボタンで先生を呼べる安心感を大事にしたいと考えています。",
+      "hook": "reason",
       "hashtags": [
-        "ワークシート",
         "自由進度学習",
-        "教育DX"
+        "Chromebook",
+        "GoogleAppsScript"
       ],
-      "url": "https://mirai-passport.giga-school.com/",
+      "url": "https://mirai-compass.giga-school.com/",
       "steps": [
         {
           "kind": "main",
           "label": "本文",
-          "text": "児童用アカウントの登録作業で、授業が10分遅れていました。そこでGoogleログインを不要にし、名前を入力するだけで開ける設計にしました。サーバー契約なしのGASで動くため費用もかかりません。印刷の手間なく自由進度学習が進むと思います。\n\n#ワークシート #自由進度学習 #教育DX",
-          "weightedLength": 262
+          "text": "ライブラリをすべて自前で持たせる構造にしました。\n自治体の回線制限で外部読み込みが止まるのを防ぐためです。自由進度学習で子どもが自分で立てた計画を進める際、途中で止まらずにSOSボタンで先生を呼べる安心感を大事にしたいと考えています。\n\n#自由進度学習 #Chromebook #GoogleAppsScript",
+          "weightedLength": 275
         },
         {
           "kind": "link",
           "label": "リンクの返信",
-          "text": "アプリはこちらです。ブラウザで開くだけで使えます。\nhttps://mirai-passport.giga-school.com/",
-          "weightedLength": 74
+          "text": "使ってみたい方はこちらからどうぞ。登録は要りません。\nhttps://mirai-compass.giga-school.com/",
+          "weightedLength": 76
         }
       ],
-      "text": "児童用アカウントの登録作業で、授業が10分遅れていました。そこでGoogleログインを不要にし、名前を入力するだけで開ける設計にしました。サーバー契約なしのGASで動くため費用もかかりません。印刷の手間なく自由進度学習が進むと思います。\n\n#ワークシート #自由進度学習 #教育DX",
-      "media": "media/MIRAI-Passport-card.png",
-      "weightedLength": 262,
+      "text": "ライブラリをすべて自前で持たせる構造にしました。\n自治体の回線制限で外部読み込みが止まるのを防ぐためです。自由進度学習で子どもが自分で立てた計画を進める際、途中で止まらずにSOSボタンで先生を呼べる安心感を大事にしたいと考えています。\n\n#自由進度学習 #Chromebook #GoogleAppsScript",
+      "media": "media/MIRAI-Compass-card.png",
+      "weightedLength": 275,
       "alternatives": [],
       "pickedBy": null,
       "pickReason": null,
       "reprise": null
     },
     {
-      "id": "stock-2026-W49-10",
+      "id": "stock-2026-W50-7",
       "date": "",
       "weekday": "",
       "slot": "stock",
       "slotLabel": "予備",
       "hour": 0,
       "minute": 0,
-      "theme": "insight",
-      "themeLabel": "教育×AIの気づき",
-      "repo": "Haiku-meeting",
-      "body": "紙の句会では集計に1時間。いまは投票後すぐ結果が出ます。AIと作る中で作者名を隠す機能にこだわりました。名前が見えると友達同士で入れ合ってしまうからです。電子黒板で提示する際も伏せ字にできる作りにし、作品そのものを味わえると思います。",
-      "hook": "contrast",
+      "theme": "intro",
+      "themeLabel": "アプリ紹介",
+      "repo": "Reversi",
+      "body": "休み時間が残り5分しかなくても、1台ですぐ遊べます。\n8×8の通常サイズだと決着がつきませんが、4×4マスに変えられるようにしました。低学年でも短時間で勝負がつき、端末を机の真ん中に置いて2人で交代しながら打つ時間にちょうどよいと思います。",
+      "hook": "number",
       "hashtags": [
-        "句会",
-        "俳句",
-        "国語"
+        "休み時間",
+        "Chromebook",
+        "学級経営"
       ],
-      "url": "https://haiku-meeting.giga-school.com/",
+      "url": "https://reversi.giga-school.com/",
       "steps": [
         {
           "kind": "main",
           "label": "本文",
-          "text": "紙の句会では集計に1時間。いまは投票後すぐ結果が出ます。AIと作る中で作者名を隠す機能にこだわりました。名前が見えると友達同士で入れ合ってしまうからです。電子黒板で提示する際も伏せ字にできる作りにし、作品そのものを味わえると思います。\n\n#句会 #俳句 #国語",
-          "weightedLength": 250
+          "text": "休み時間が残り5分しかなくても、1台ですぐ遊べます。\n8×8の通常サイズだと決着がつきませんが、4×4マスに変えられるようにしました。低学年でも短時間で勝負がつき、端末を机の真ん中に置いて2人で交代しながら打つ時間にちょうどよいと思います。\n\n#休み時間 #Chromebook #学級経営",
+          "weightedLength": 263
         },
         {
           "kind": "link",
           "label": "リンクの返信",
-          "text": "アプリはこちらです。ブラウザで開くだけで使えます。\nhttps://haiku-meeting.giga-school.com/",
+          "text": "アプリはこちらです。ブラウザで開くだけで使えます。\nhttps://reversi.giga-school.com/",
           "weightedLength": 74
         }
       ],
-      "text": "紙の句会では集計に1時間。いまは投票後すぐ結果が出ます。AIと作る中で作者名を隠す機能にこだわりました。名前が見えると友達同士で入れ合ってしまうからです。電子黒板で提示する際も伏せ字にできる作りにし、作品そのものを味わえると思います。\n\n#句会 #俳句 #国語",
-      "media": "media/Haiku-meeting-card.png",
-      "weightedLength": 250,
+      "text": "休み時間が残り5分しかなくても、1台ですぐ遊べます。\n8×8の通常サイズだと決着がつきませんが、4×4マスに変えられるようにしました。低学年でも短時間で勝負がつき、端末を机の真ん中に置いて2人で交代しながら打つ時間にちょうどよいと思います。\n\n#休み時間 #Chromebook #学級経営",
+      "media": "media/Reversi-card.png",
+      "weightedLength": 263,
+      "alternatives": [],
+      "pickedBy": null,
+      "pickReason": null,
+      "reprise": null
+    },
+    {
+      "id": "stock-2026-W50-8",
+      "date": "",
+      "weekday": "",
+      "slot": "stock",
+      "slotLabel": "予備",
+      "hour": 0,
+      "minute": 0,
+      "theme": "howto",
+      "themeLabel": "教材づくりの小ネタ",
+      "repo": "Video-editing_studio",
+      "body": "動画本体を保存せず、編集の設計図だけ残す工夫です。\n児童の端末に重い動画データを残すと容量がすぐ逼迫します。カット位置や文字などの設定情報をテキスト（JSON）として端末内に保存させることで、動作を軽く保ちながら安全に編集を続けられます。",
+      "hook": "number",
+      "hashtags": [
+        "動画編集",
+        "GIGAスクール",
+        "総合的な学習の時間"
+      ],
+      "url": "https://video-editing-studio.giga-school.com/",
+      "steps": [
+        {
+          "kind": "main",
+          "label": "本文",
+          "text": "動画本体を保存せず、編集の設計図だけ残す工夫です。\n児童の端末に重い動画データを残すと容量がすぐ逼迫します。カット位置や文字などの設定情報をテキスト（JSON）として端末内に保存させることで、動作を軽く保ちながら安全に編集を続けられます。\n\n#動画編集 #GIGAスクール #総合的な学習の時間",
+          "weightedLength": 278
+        },
+        {
+          "kind": "link",
+          "label": "リンクの返信",
+          "text": "実物はこちらです。インストールは要りません。\nhttps://video-editing-studio.giga-school.com/",
+          "weightedLength": 68
+        }
+      ],
+      "text": "動画本体を保存せず、編集の設計図だけ残す工夫です。\n児童の端末に重い動画データを残すと容量がすぐ逼迫します。カット位置や文字などの設定情報をテキスト（JSON）として端末内に保存させることで、動作を軽く保ちながら安全に編集を続けられます。\n\n#動画編集 #GIGAスクール #総合的な学習の時間",
+      "media": "media/Video-editing_studio-card.png",
+      "weightedLength": 278,
+      "alternatives": [],
+      "pickedBy": null,
+      "pickReason": null,
+      "reprise": null
+    },
+    {
+      "id": "stock-2026-W50-9",
+      "date": "",
+      "weekday": "",
+      "slot": "stock",
+      "slotLabel": "予備",
+      "hour": 0,
+      "minute": 0,
+      "theme": "update",
+      "themeLabel": "アップデート報告",
+      "repo": "Reflection_Journal",
+      "body": "シートの列をうっかり入れ替えて動かなくなり焦りました。\nそこで列番号ではなく見出し名でデータを照合する形に修整しました。学期末に所見メモの確認や集計などで表を触っても壊れず、子どもたちの毎日のふりかえりを安心して見取れるようになっています。",
+      "hook": "confess",
+      "hashtags": [
+        "振り返り",
+        "スプレッドシート",
+        "通知表"
+      ],
+      "url": "https://reflection-journal.giga-school.com/",
+      "steps": [
+        {
+          "kind": "main",
+          "label": "本文",
+          "text": "シートの列をうっかり入れ替えて動かなくなり焦りました。\nそこで列番号ではなく見出し名でデータを照合する形に修整しました。学期末に所見メモの確認や集計などで表を触っても壊れず、子どもたちの毎日のふりかえりを安心して見取れるようになっています。\n\n#振り返り #スプレッドシート #通知表",
+          "weightedLength": 276
+        },
+        {
+          "kind": "link",
+          "label": "リンクの返信",
+          "text": "こちらで公開しています。無料で、そのまま授業で使えます。\nhttps://reflection-journal.giga-school.com/",
+          "weightedLength": 80
+        }
+      ],
+      "text": "シートの列をうっかり入れ替えて動かなくなり焦りました。\nそこで列番号ではなく見出し名でデータを照合する形に修整しました。学期末に所見メモの確認や集計などで表を触っても壊れず、子どもたちの毎日のふりかえりを安心して見取れるようになっています。\n\n#振り返り #スプレッドシート #通知表",
+      "media": "media/Reflection_Journal-card.png",
+      "weightedLength": 276,
+      "alternatives": [],
+      "pickedBy": null,
+      "pickReason": null,
+      "reprise": null
+    },
+    {
+      "id": "stock-2026-W50-10",
+      "date": "",
+      "weekday": "",
+      "slot": "stock",
+      "slotLabel": "予備",
+      "hour": 0,
+      "minute": 0,
+      "theme": "tips",
+      "themeLabel": "使い方Tips",
+      "repo": "DigitalCloset",
+      "body": "気温が下がる学期末の朝、服選びに時間を取られていませんか。\n写真を自動で小さく圧縮して端末内だけに保存し、手持ちの服から組み合わせを作れるようにしています。写真が外に出ない安心感があり、忙しい出勤前の5分を落ち着いて過ごすのに役立ちます。",
+      "hook": "question",
+      "hashtags": [
+        "校務効率化",
+        "教員の日常",
+        "PWA"
+      ],
+      "url": "https://digitalcloset.giga-school.com/",
+      "steps": [
+        {
+          "kind": "main",
+          "label": "本文",
+          "text": "気温が下がる学期末の朝、服選びに時間を取られていませんか。\n写真を自動で小さく圧縮して端末内だけに保存し、手持ちの服から組み合わせを作れるようにしています。写真が外に出ない安心感があり、忙しい出勤前の5分を落ち着いて過ごすのに役立ちます。\n\n#校務効率化 #教員の日常 #PWA",
+          "weightedLength": 266
+        },
+        {
+          "kind": "link",
+          "label": "リンクの返信",
+          "text": "こちらで公開しています。無料で、そのまま授業で使えます。\nhttps://digitalcloset.giga-school.com/",
+          "weightedLength": 80
+        }
+      ],
+      "text": "気温が下がる学期末の朝、服選びに時間を取られていませんか。\n写真を自動で小さく圧縮して端末内だけに保存し、手持ちの服から組み合わせを作れるようにしています。写真が外に出ない安心感があり、忙しい出勤前の5分を落ち着いて過ごすのに役立ちます。\n\n#校務効率化 #教員の日常 #PWA",
+      "media": "media/DigitalCloset-card.png",
+      "weightedLength": 266,
       "alternatives": [],
       "pickedBy": null,
       "pickReason": null,
