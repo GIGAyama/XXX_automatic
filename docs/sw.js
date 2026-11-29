@@ -32,7 +32,7 @@
  * Service Worker は localStorage を一切操作しない。
  */
 
-const VERSION = 'vc34285d5'; /* __APP_VERSION__ */
+const VERSION = 'vdc0bf3be'; /* __APP_VERSION__ */
 /** 自アプリの目印。ここで始まるキャッシュだけが掃除の対象になる。 */
 const CACHE_PREFIX = 'launcher-';
 const SHELL_CACHE = `${CACHE_PREFIX}shell-${VERSION}`;
