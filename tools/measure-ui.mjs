@@ -1,11 +1,22 @@
 /*
  * GIGA Standard v5 §7 の実測ツール。
  * コントラスト・タップ領域・CSP違反・JSエラー・横スクロール・PWA挙動を実ブラウザで測る。
+ *
+ * コントラスト・タップ領域・横スクロールは、艦隊共通の scanPage
+ * （.claude/skills/giga-measure/scripts/inpage.mjs）で測る。
+ * 以前はここに手書きの測定があったが、キャンバスで読んだ色をさらにアルファで割っていた。
+ * getImageData の値はもう割ってあるので 2 度割りになり、半透明の面の上の文字を
+ * 実際より読みやすいと判定してしまう（艦隊の別のアプリでは比 3.19 が 4.45 に化けた）。
+ * 直す場所を 1 つにするため測り方は共通のものに寄せ、この道具には
+ * 「どの画面を、どの配色で、どの順で測るか」と、このリポジトリで足した
+ * hidden の検査だけを残す。inpage.mjs は正本の写しなので、ここからは直さない。
  */
 import { chromium } from 'playwright';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+// 下の scanPage(url, …)（1 画面を開いて測る関数）と名前がぶつかるので、別名で読む
+import { scanPage as scanInPage } from '../.claude/skills/giga-measure/scripts/inpage.mjs';
 
 const ROOT = process.argv[2] ?? 'docs';
 const PORT = 8123;
@@ -23,105 +34,28 @@ const server = http.createServer((req, res) => {
 await new Promise((r) => server.listen(PORT, r));
 const BASE = `http://localhost:${PORT}`;
 
-// ─────────────────────────────────────────────────────────
-// ブラウザ内で走らせる走査。色は 1px 塗って読む（§7-2）。
-// ─────────────────────────────────────────────────────────
-const SCAN = `(() => {
-  const cv = document.createElement('canvas');
-  cv.width = cv.height = 1;
-  const ctx = cv.getContext('2d', { willReadFrequently: true });
-  const parse = (s) => {
-    ctx.clearRect(0, 0, 1, 1);
-    ctx.fillStyle = '#000'; ctx.fillStyle = s;
-    ctx.fillRect(0, 0, 1, 1);
-    const d = ctx.getImageData(0, 0, 1, 1).data;
-    const a = d[3] / 255;
-    return a === 0 ? [0, 0, 0, 0] : [d[0] / a, d[1] / a, d[2] / a, a];
-  };
-  const lum = ([r, g, b]) => {
-    const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
-    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
-  };
-  const ratio = (a, b) => { const l1 = lum(a), l2 = lum(b); return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05); };
-  const over = (fg, bg) => { const a = fg[3]; return [0,1,2].map(i => fg[i]*a + bg[i]*(1-a)).concat(1); };
-
-  // 実効背景。グラデーションも見る（backgroundColor だけだと白の上の白で 1.0 の誤報になる）
-  const bgOf = (el) => {
-    let acc = null;
-    for (let n = el; n; n = n.parentElement) {
-      const cs = getComputedStyle(n);
-      const img = cs.backgroundImage;
-      let c = parse(cs.backgroundColor);
-      if (c[3] === 0 && img && img !== 'none') {
-        const m = img.match(/(rgba?\\([^)]+\\)|#[0-9a-f]{3,8}|oklch\\([^)]+\\))/i);
-        if (m) c = parse(m[1]);
-      }
-      if (c[3] === 0) continue;
-      acc = acc ? over(acc, c) : c;
-      if (acc[3] >= 0.999) return acc;
-    }
-    return acc ?? [255, 255, 255, 1];
-  };
-
-  const EMOJI = /[\\u{1F300}-\\u{1FAFF}\\u{2600}-\\u{27BF}\\u{FE0F}]/u;
-  const contrast = [], taps = [];
-  const seen = new Set();
-
-  for (const el of document.querySelectorAll('*')) {
-    const cs = getComputedStyle(el);
-    if (cs.display === 'none' || cs.visibility === 'hidden' || cs.opacity === '0') continue;
-    const r = el.getBoundingClientRect();
-    if (r.width === 0 && r.height === 0) continue;
-
-    // ── コントラスト（直接の文字を持つ要素だけ）──
-    const own = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent.trim()).join('').trim();
-    if (own && !EMOJI.test(own)) {
-      const dis = el.disabled || el.getAttribute('aria-disabled') === 'true' || cs.cursor === 'not-allowed';
-      if (!dis) {
-        const fg = over(parse(cs.color), bgOf(el));
-        const bg = bgOf(el);
-        const cr = ratio(fg, bg);
-        const px = parseFloat(cs.fontSize);
-        const bold = parseInt(cs.fontWeight, 10) >= 700;
-        const need = (px >= 24 || (px >= 18.66 && bold)) ? 3 : 4.5;
-        if (cr < need) {
-          const key = el.tagName + '|' + (el.className || '') + '|' + own.slice(0, 20);
-          if (!seen.has(key)) { seen.add(key);
-            contrast.push({ tag: el.tagName, cls: String(el.className || ''), text: own.slice(0, 30), color: cs.color, ratio: +cr.toFixed(2), need, fontSize: px }); }
-        }
-      }
-    }
-
-    // ── タップ領域（::after 込み）──
-    if (el.matches('a[href], button, input:not([type=hidden]), select, textarea, [role=button], [role=tab], label')) {
-      if (cs.pointerEvents === 'none') continue;
-      let w = r.width, h = r.height;
-      for (const pseudo of ['::before', '::after']) {
-        const ps = getComputedStyle(el, pseudo);
-        if (ps.content === 'none' || ps.pointerEvents === 'none') continue;
-        const pw = parseFloat(ps.minWidth) || parseFloat(ps.width) || 0;
-        const ph = parseFloat(ps.minHeight) || parseFloat(ps.height) || 0;
-        if (ps.position === 'absolute') { w = Math.max(w, pw); h = Math.max(h, ph); }
-      }
-      if (w > 0 && h > 0 && (w < 44 || h < 44)) {
-        const key = 'T' + el.tagName + '|' + (el.className || '') + '|' + (el.textContent || '').trim().slice(0, 20);
-        if (!seen.has(key)) { seen.add(key);
-          taps.push({ tag: el.tagName, cls: String(el.className || ''), text: (el.textContent || '').trim().slice(0, 24), w: +w.toFixed(1), h: +h.toFixed(1) }); }
-      }
-    }
+// タップ領域の下限。この道具はずっと 44px で測ってきた。quality.config.json に
+// measure.tapMinPx を書いたときは、共通の測定（giga-measure）と同じくそちらに従う。
+// 2 つの道具で下限が食い違うと、片方は合格・片方は不合格という読めない結果になる。
+const TAP_MIN_PX = (() => {
+  try {
+    const conf = JSON.parse(fs.readFileSync(new URL('../quality.config.json', import.meta.url), 'utf8'));
+    const px = Number(conf?.measure?.tapMinPx);
+    return px > 0 ? px : 44;
+  } catch {
+    return 44;
   }
-  // ── hidden 属性が効いているか ──
-  // hidden は「display:none」を UA スタイルで当てているだけなので、
-  // クラス側で display を書くと黙って無効になる。閉じているつもりのものが
-  // ずっと開いたままになり、押しても何も起きないボタンに見える。
-  // 実際 .more がこれで、［…］の中身が最初から全部出ていた。
-  const hiddenBroken = [...document.querySelectorAll('[hidden]')]
-    .filter((el) => getComputedStyle(el).display !== 'none')
-    .map((el) => ({ tag: el.tagName, cls: String(el.className || ''), display: getComputedStyle(el).display }))
-    .filter((v, i, all) => all.findIndex((x) => x.tag === v.tag && x.cls === v.cls) === i);
+})();
 
-  return { contrast, taps, hiddenBroken, scrollW: document.documentElement.scrollWidth, clientW: document.documentElement.clientWidth };
-})()`;
+// ── hidden 属性が効いているか（ブラウザ内で走らせる。共通の scanPage は見ない）──
+// hidden は「display:none」を UA スタイルで当てているだけなので、
+// クラス側で display を書くと黙って無効になる。閉じているつもりのものが
+// ずっと開いたままになり、押しても何も起きないボタンに見える。
+// 実際 .more がこれで、［…］の中身が最初から全部出ていた。
+const findBrokenHidden = () => [...document.querySelectorAll('[hidden]')]
+  .filter((el) => getComputedStyle(el).display !== 'none')
+  .map((el) => ({ tag: el.tagName, cls: String(el.className || ''), display: getComputedStyle(el).display }))
+  .filter((v, i, all) => all.findIndex((x) => x.tag === v.tag && x.cls === v.cls) === i);
 
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH || undefined,
@@ -140,9 +74,11 @@ async function scanPage(url, steps = async () => {}, width = 375, colorScheme = 
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.goto(url, { waitUntil: 'networkidle' });
   await steps(page);
-  const r = await page.evaluate(SCAN);
+  // 返るのは基準に届かなかったものだけ。checked は「何か所を見たか」
+  const r = await page.evaluate(scanInPage, { tapMinPx: TAP_MIN_PX });
+  const hiddenBroken = await page.evaluate(findBrokenHidden);
   await ctx.close();
-  return { url, ...r, errors, csp };
+  return { url, ...r, hiddenBroken, errors, csp };
 }
 
 const results = [];
@@ -187,10 +123,13 @@ results.push({ name: 'offline.html 夜', ...await scanPage(`${BASE}/offline.html
 
 console.log('\n===== コントラスト / タップ / 横スクロール =====');
 for (const r of results) {
-  const oflow = r.scrollW > r.clientW ? `⚠ 横スクロール ${r.scrollW}>${r.clientW}` : 'ok';
-  console.log(`\n■ ${r.name}  … コントラスト未満 ${r.contrast.length}件 / タップ44px未満 ${r.taps.length}件 / hidden無効 ${r.hiddenBroken.length}件 / ${oflow} / JSエラー ${r.errors.length} / CSP ${r.csp.length}`);
-  for (const c of r.contrast) console.log(`   [contrast ${c.ratio} < ${c.need}] <${c.tag} class="${c.cls}"> ${c.fontSize}px ${c.color} … "${c.text}"`);
-  for (const t of r.taps) console.log(`   [tap ${t.w}x${t.h}] <${t.tag} class="${t.cls}"> "${t.text}"`);
+  const { scrollWidth, clientWidth, offenders } = r.overflow;
+  const oflow = scrollWidth > clientWidth ? `⚠ 横スクロール ${scrollWidth}>${clientWidth}` : 'ok';
+  // 測った数も出す。何も見ていないのに 0 件、という嘘の合格を見分けるため
+  console.log(`\n■ ${r.name}  … コントラスト未満 ${r.contrast.length}件 / タップ${TAP_MIN_PX}px未満 ${r.taps.length}件 / hidden無効 ${r.hiddenBroken.length}件 / ${oflow} / JSエラー ${r.errors.length} / CSP ${r.csp.length} / 測った数 文字${r.checked.texts}・タップ${r.checked.taps}`);
+  for (const c of r.contrast) console.log(`   [contrast ${c.ratio} < ${c.required}] <${c.selector}> ${c.fontSizePx}px ${c.color} 地 ${c.background} … "${c.text}"`);
+  for (const t of r.taps) console.log(`   [tap ${t.width}x${t.height}] <${t.selector}> "${t.label}"`);
+  for (const o of offenders) console.log(`   [はみ出し 右端 ${o.right}px] <${o.selector}>`);
   for (const h of r.hiddenBroken) console.log(`   [hidden無効 display:${h.display}] <${h.tag} class="${h.cls}">`);
   for (const e of r.errors.slice(0, 5)) console.log(`   [js] ${e.slice(0, 200)}`);
   for (const e of r.csp.slice(0, 5)) console.log(`   [csp] ${e.slice(0, 200)}`);

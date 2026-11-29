@@ -354,6 +354,9 @@ body {
   margin: 4px 2px -4px; font-size: 12.5px; font-weight: 700; color: var(--ink-weak);
 }
 .notes { padding: 0 14px 10px; display: flex; flex-direction: column; gap: 6px; }
+/* .more・.shots と同じ理由。display: flex が hidden を打ち消すので、指摘の無い記事でも
+   空の箱（下の余白 10px）が出ていた（tools/measure-ui.mjs の hidden の検査で見つけた）。 */
+.notes[hidden] { display: none; }
 .notes__line {
   margin: 0; font-size: 12.5px; line-height: 1.6; color: #8a5a12;
   background: #fff3e0; border: 1px solid #f0cf9c; border-radius: 8px; padding: 7px 10px;
@@ -403,6 +406,11 @@ body {
   border: 1.5px solid var(--line); background: var(--bg); color: var(--ink);
   font-family: inherit; font-size: 15.5px; line-height: 1.75; resize: vertical;
 }
+/* 入力欄の案内（placeholder）。色を当てていなかったので、ブラウザの既定色 #757575 が出ていた。
+   この地（--bg）の上では昼 4.26・夜 3.94 で、基準 4.5 に届かない。弱い文字の色にそろえる。
+   Firefox は既定で案内を薄くする（opacity .54）ので、1 に戻しておく。 */
+.editor__area::placeholder,
+.make__search::placeholder { color: var(--ink-weak); opacity: 1; }
 .editor__count {
   margin: 6px 0 10px; text-align: right; font-size: 12.5px; font-weight: 700;
   color: var(--ink-weak); font-variant-numeric: tabular-nums;
@@ -533,7 +541,10 @@ body {
 /* ── フッタ ───────────────────────────────── */
 .foot { padding: 8px 20px 34px; color: var(--ink-weak); font-size: var(--fs-small); line-height: 1.65; }
 .foot p { margin: 0 0 6px; }
-.foot__stamp { opacity: .7; }
+/* 作成日時（.foot__stamp）は薄くしない。opacity .7 を掛けていたあいだ、弱い文字の色が
+   さらに薄まって比 2.81（夜 4.14）しかなく、基準 4.5 に届いていなかった。
+   弱い文字の色（--ink-weak）だけで、ほかのフッタの文字と同じく十分に控えめに見える。
+   以前の実測は opacity を見ていなかったので、これを合格としていた。 */
 /*
  * ⚠️ ここに色を当てていなかったため、夜はブラウザの既定色（#0000ee）が出ていた。
  *    暗い地の上で比 1.93。フッタの1本だけ抜けていて、目では気づけなかった。
