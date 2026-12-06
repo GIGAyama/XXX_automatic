@@ -1,13 +1,13 @@
 {
   "version": 1,
   "cardTemplateSha": "08d5ce0b1e2d866c",
-  "updatedAtJst": "2026-11-30 04:21 JST",
+  "updatedAtJst": "2026-12-07 04:21 JST",
   "apps": {
     "KEISAN-BLOCK": {
       "shot": {
         "ok": true,
-        "fingerprint": "649789bda492a868",
-        "atJst": "2026-11-30 04:18 JST",
+        "fingerprint": "c4161666812160e6",
+        "atJst": "2026-12-07 04:21 JST",
         "frames": 1,
         "stabilized": true,
         "dismissed": null,
@@ -15,8 +15,8 @@
       },
       "card": {
         "ok": true,
-        "fingerprint": "1851c3b59f48e845",
-        "atJst": "2026-11-30 04:18 JST",
+        "fingerprint": "bb2aca4e38337d98",
+        "atJst": "2026-12-07 04:21 JST",
         "frames": 1,
         "blank": false
       }
@@ -24,8 +24,8 @@
     "Digital_textbook": {
       "shot": {
         "ok": true,
-        "fingerprint": "7c0d9e96ce06e8d0",
-        "atJst": "2026-11-30 04:18 JST",
+        "fingerprint": "0c6a28192ade9110",
+        "atJst": "2026-12-07 04:21 JST",
         "frames": 1,
         "stabilized": true,
         "dismissed": null,
@@ -33,8 +33,8 @@
       },
       "card": {
         "ok": true,
-        "fingerprint": "05713364c01f4dcd",
-        "atJst": "2026-11-30 04:18 JST",
+        "fingerprint": "26a6fba3b627e721",
+        "atJst": "2026-12-07 04:21 JST",
         "frames": 1,
         "blank": false
       }
@@ -42,8 +42,8 @@
     "KAKE_Master": {
       "shot": {
         "ok": true,
-        "fingerprint": "3535fad20d15563e",
-        "atJst": "2026-11-30 04:18 JST",
+        "fingerprint": "bf1f4d69e91697e5",
+        "atJst": "2026-12-07 04:21 JST",
         "frames": 1,
         "stabilized": true,
         "dismissed": null,
@@ -51,8 +51,8 @@
       },
       "card": {
         "ok": true,
-        "fingerprint": "0aaee05da5d3c4fd",
-        "atJst": "2026-11-30 04:18 JST",
+        "fingerprint": "e544dd924d217358",
+        "atJst": "2026-12-07 04:21 JST",
         "frames": 1,
         "blank": false
       }
@@ -60,8 +60,8 @@
     "KANJI_Town": {
       "shot": {
         "ok": true,
-        "fingerprint": "5e303dda0f2956ae",
-        "atJst": "2026-11-30 04:18 JST",
+        "fingerprint": "102a36b0a2e37200",
+        "atJst": "2026-12-07 04:21 JST",
         "frames": 1,
         "stabilized": true,
         "dismissed": null,
@@ -69,8 +69,8 @@
       },
       "card": {
         "ok": true,
-        "fingerprint": "7fd277204d51eda2",
-        "atJst": "2026-11-30 04:18 JST",
+        "fingerprint": "8172019a522f608e",
+        "atJst": "2026-12-07 04:21 JST",
         "frames": 1,
         "blank": false
       }
@@ -78,8 +78,8 @@
     "Keisan-Card": {
       "shot": {
         "ok": true,
-        "fingerprint": "7ad061f303c45f10",
-        "atJst": "2026-11-30 04:18 JST",
+        "fingerprint": "64e148ce748c3441",
+        "atJst": "2026-12-07 04:20 JST",
         "frames": 1,
         "stabilized": true,
         "dismissed": "はじめる",
@@ -87,8 +87,8 @@
       },
       "card": {
         "ok": true,
-        "fingerprint": "f76df498e63dc746",
-        "atJst": "2026-11-30 04:18 JST",
+        "fingerprint": "c4090d0b2a0c3f13",
+        "atJst": "2026-12-07 04:20 JST",
         "frames": 1,
         "blank": false
       }
@@ -96,8 +96,8 @@
     "online-100square-calculation": {
       "shot": {
         "ok": true,
-        "fingerprint": "904698e3c5b9cb53",
-        "atJst": "2026-11-30 04:20 JST",
+        "fingerprint": "dbfa79e97f5958de",
+        "atJst": "2026-12-07 04:19 JST",
         "frames": 1,
         "stabilized": true,
         "dismissed": "スタート",
@@ -105,8 +105,8 @@
       },
       "card": {
         "ok": true,
-        "fingerprint": "b7e286196f83cccc",
-        "atJst": "2026-11-30 04:21 JST",
+        "fingerprint": "4ef327ee20aaf107",
+        "atJst": "2026-12-07 04:19 JST",
         "frames": 1,
         "blank": false
       }
@@ -114,8 +114,8 @@
     "SchoolPlan_Editor": {
       "shot": {
         "ok": true,
-        "fingerprint": "6d32e761ade2cbc2",
-        "atJst": "2026-11-30 04:20 JST",
+        "fingerprint": "6eafb7bc7711e689",
+        "atJst": "2026-12-07 04:19 JST",
         "frames": 1,
         "stabilized": false,
         "dismissed": null,
@@ -123,8 +123,8 @@
       },
       "card": {
         "ok": true,
-        "fingerprint": "029da80cf5bbc91d",
-        "atJst": "2026-11-30 04:20 JST",
+        "fingerprint": "bf86ee4077741829",
+        "atJst": "2026-12-07 04:19 JST",
         "frames": 1,
         "blank": false
       }
@@ -132,8 +132,8 @@
     "Qalc": {
       "shot": {
         "ok": true,
-        "fingerprint": "89d09a77dc1872e8",
-        "atJst": "2026-11-30 04:20 JST",
+        "fingerprint": "ce59fd97f69eb0b4",
+        "atJst": "2026-12-07 04:19 JST",
         "frames": 1,
         "stabilized": true,
         "dismissed": null,
@@ -141,8 +141,8 @@
       },
       "card": {
         "ok": true,
-        "fingerprint": "be132fac5aab9cac",
-        "atJst": "2026-11-30 04:20 JST",
+        "fingerprint": "bdce91522fd0ffe0",
+        "atJst": "2026-12-07 04:19 JST",
         "frames": 1,
         "blank": false
       }
@@ -150,8 +150,8 @@
     "online-manuscript-paper-pro": {
       "shot": {
         "ok": true,
-        "fingerprint": "3168bd29d189113b",
-        "atJst": "2026-11-30 04:20 JST",
+        "fingerprint": "b71c0ba65e86eae0",
+        "atJst": "2026-12-07 04:19 JST",
         "frames": 1,
         "stabilized": true,
         "dismissed": null,
@@ -159,8 +159,8 @@
       },
       "card": {
         "ok": true,
-        "fingerprint": "395d0e86698adf54",
-        "atJst": "2026-11-30 04:20 JST",
+        "fingerprint": "8c718bc7138dd298",
+        "atJst": "2026-12-07 04:19 JST",
         "frames": 1,
         "blank": false
       }
@@ -168,8 +168,8 @@
     "online-manuscript-paper-lite": {
       "shot": {
         "ok": true,
-        "fingerprint": "0614c9fa49e687d9",
-        "atJst": "2026-11-30 04:20 JST",
+        "fingerprint": "0a09c2fdda10d50b",
+        "atJst": "2026-12-07 04:19 JST",
         "frames": 1,
         "stabilized": true,
         "dismissed": null,
@@ -177,8 +177,8 @@
       },
       "card": {
         "ok": true,
-        "fingerprint": "bcd4bba788d9a62c",
-        "atJst": "2026-11-30 04:20 JST",
+        "fingerprint": "2539658c8567a648",
+        "atJst": "2026-12-07 04:19 JST",
         "frames": 1,
         "blank": false
       }
@@ -186,8 +186,8 @@
     "MIRAI-Compass": {
       "shot": {
         "ok": true,
-        "fingerprint": "552e4d81024b14de",
-        "atJst": "2026-11-30 04:18 JST",
+        "fingerprint": "10dcc20bebe6705d",
+        "atJst": "2026-12-07 04:19 JST",
         "frames": 1,
         "stabilized": true,
         "dismissed": "はじめる",
@@ -195,8 +195,8 @@
       },
       "card": {
         "ok": true,
-        "fingerprint": "cff104180464a307",
-        "atJst": "2026-11-30 04:18 JST",
+        "fingerprint": "683974382bdb87ab",
+        "atJst": "2026-12-07 04:19 JST",
         "frames": 1,
         "blank": false
       }
@@ -222,17 +222,17 @@
     "Quoridor": {
       "shot": {
         "ok": true,
-        "fingerprint": "89230af1775a99b3",
-        "atJst": "2026-11-30 04:20 JST",
+        "fingerprint": "419bee19bdafc50a",
+        "atJst": "2026-12-07 04:19 JST",
         "frames": 1,
-        "stabilized": false,
+        "stabilized": true,
         "dismissed": "開始",
         "reason": null
       },
       "card": {
         "ok": true,
-        "fingerprint": "ee15d0faa03a5fd4",
-        "atJst": "2026-11-30 04:20 JST",
+        "fingerprint": "2785a26321284290",
+        "atJst": "2026-12-07 04:19 JST",
         "frames": 1,
         "blank": false
       }
@@ -240,8 +240,8 @@
     "Quarto": {
       "shot": {
         "ok": true,
-        "fingerprint": "a738a30168fcf7ec",
-        "atJst": "2026-11-30 04:20 JST",
+        "fingerprint": "2febc18478596bcc",
+        "atJst": "2026-12-07 04:19 JST",
         "frames": 1,
         "stabilized": false,
         "dismissed": null,
@@ -249,8 +249,8 @@
       },
       "card": {
         "ok": true,
-        "fingerprint": "1ee5c7b4a3caba24",
-        "atJst": "2026-11-30 04:20 JST",
+        "fingerprint": "d4d1ce2f76613650",
+        "atJst": "2026-12-07 04:19 JST",
         "frames": 1,
         "blank": false
       }
@@ -258,8 +258,8 @@
     "DigitalCloset": {
       "shot": {
         "ok": true,
-        "fingerprint": "169fdb2300e3343b",
-        "atJst": "2026-11-30 04:18 JST",
+        "fingerprint": "d32ea3267611c242",
+        "atJst": "2026-12-07 04:21 JST",
         "frames": 1,
         "stabilized": true,
         "dismissed": null,
@@ -267,8 +267,8 @@
       },
       "card": {
         "ok": true,
-        "fingerprint": "cc5f49220deb3181",
-        "atJst": "2026-11-30 04:18 JST",
+        "fingerprint": "239a035c2a71f15b",
+        "atJst": "2026-12-07 04:21 JST",
         "frames": 1,
         "blank": false
       }
@@ -276,14 +276,14 @@
     "app_launcher": {
       "shot": {
         "ok": false,
-        "fingerprint": "fd05258e0ec1e397",
-        "atJst": "2026-11-30 04:21 JST",
+        "fingerprint": "0bcc3759ffe7dcee",
+        "atJst": "2026-12-07 04:20 JST",
         "reason": "GitHub Pages がありません"
       },
       "card": {
         "ok": true,
-        "fingerprint": "95b08ee9bcec9ffd",
-        "atJst": "2026-11-30 04:21 JST",
+        "fingerprint": "66817eb19fea0ee4",
+        "atJst": "2026-12-07 04:20 JST",
         "frames": 1,
         "blank": false
       }
@@ -291,8 +291,8 @@
     "Reversi": {
       "shot": {
         "ok": true,
-        "fingerprint": "04d70666fea18283",
-        "atJst": "2026-11-30 04:20 JST",
+        "fingerprint": "1e43cdceaa287e68",
+        "atJst": "2026-12-07 04:20 JST",
         "frames": 1,
         "stabilized": true,
         "dismissed": "開始",
@@ -300,8 +300,8 @@
       },
       "card": {
         "ok": true,
-        "fingerprint": "d5cf648283304262",
-        "atJst": "2026-11-30 04:20 JST",
+        "fingerprint": "16b39c3bad65f070",
+        "atJst": "2026-12-07 04:21 JST",
         "frames": 1,
         "blank": false
       }
@@ -309,8 +309,8 @@
     "Typa": {
       "shot": {
         "ok": true,
-        "fingerprint": "369e72229ce67409",
-        "atJst": "2026-11-30 04:19 JST",
+        "fingerprint": "22c6c0f6ea14d691",
+        "atJst": "2026-12-07 04:20 JST",
         "frames": 1,
         "stabilized": false,
         "dismissed": null,
@@ -318,8 +318,8 @@
       },
       "card": {
         "ok": true,
-        "fingerprint": "4d36bb4a0c2cc7aa",
-        "atJst": "2026-11-30 04:19 JST",
+        "fingerprint": "dc68230a6d6ae016",
+        "atJst": "2026-12-07 04:20 JST",
         "frames": 1,
         "blank": false
       }
@@ -327,8 +327,8 @@
     "PhysicalEducation_note": {
       "shot": {
         "ok": true,
-        "fingerprint": "456506ef998f5970",
-        "atJst": "2026-11-30 04:20 JST",
+        "fingerprint": "3a1e087a992b4e52",
+        "atJst": "2026-12-07 04:21 JST",
         "frames": 1,
         "stabilized": true,
         "dismissed": null,
@@ -336,8 +336,8 @@
       },
       "card": {
         "ok": true,
-        "fingerprint": "ff10bcf743d01447",
-        "atJst": "2026-11-30 04:20 JST",
+        "fingerprint": "f02e90c02bf0f5f9",
+        "atJst": "2026-12-07 04:21 JST",
         "frames": 1,
         "blank": false
       }
@@ -345,8 +345,8 @@
     "Digital-Newspaper": {
       "shot": {
         "ok": true,
-        "fingerprint": "a6e187968a44030d",
-        "atJst": "2026-11-30 04:18 JST",
+        "fingerprint": "e180ec92fd21c081",
+        "atJst": "2026-12-07 04:21 JST",
         "frames": 1,
         "stabilized": true,
         "dismissed": null,
@@ -354,8 +354,8 @@
       },
       "card": {
         "ok": true,
-        "fingerprint": "ecf13ffd1c44b773",
-        "atJst": "2026-11-30 04:19 JST",
+        "fingerprint": "08fd791ffc54a619",
+        "atJst": "2026-12-07 04:21 JST",
         "frames": 1,
         "blank": false
       }
@@ -363,8 +363,8 @@
     "Haiku-meeting": {
       "shot": {
         "ok": true,
-        "fingerprint": "5476c43ac28361a9",
-        "atJst": "2026-11-30 04:18 JST",
+        "fingerprint": "e0f5a7015617e1a7",
+        "atJst": "2026-12-07 04:21 JST",
         "frames": 1,
         "stabilized": true,
         "dismissed": null,
@@ -372,8 +372,8 @@
       },
       "card": {
         "ok": true,
-        "fingerprint": "d45c83cb6647a352",
-        "atJst": "2026-11-30 04:18 JST",
+        "fingerprint": "e4528a955f7c578a",
+        "atJst": "2026-12-07 04:21 JST",
         "frames": 1,
         "blank": false
       }
@@ -381,8 +381,8 @@
     "Ice_slide-puzzle": {
       "shot": {
         "ok": true,
-        "fingerprint": "575fdc6c49cc93c8",
-        "atJst": "2026-11-30 04:18 JST",
+        "fingerprint": "cb061c67b055a9ed",
+        "atJst": "2026-12-07 04:21 JST",
         "frames": 1,
         "stabilized": false,
         "dismissed": null,
@@ -390,8 +390,8 @@
       },
       "card": {
         "ok": true,
-        "fingerprint": "68088491400dffa3",
-        "atJst": "2026-11-30 04:18 JST",
+        "fingerprint": "2600090d94794722",
+        "atJst": "2026-12-07 04:21 JST",
         "frames": 1,
         "blank": false
       }
@@ -399,8 +399,8 @@
     "Homework_barcordreader": {
       "shot": {
         "ok": true,
-        "fingerprint": "855ce11f22a05b6f",
-        "atJst": "2026-11-30 04:18 JST",
+        "fingerprint": "046b324c0877a29c",
+        "atJst": "2026-12-07 04:20 JST",
         "frames": 1,
         "stabilized": true,
         "dismissed": null,
@@ -408,8 +408,8 @@
       },
       "card": {
         "ok": true,
-        "fingerprint": "5bb8f14b80656b2e",
-        "atJst": "2026-11-30 04:18 JST",
+        "fingerprint": "cae52a2844591c30",
+        "atJst": "2026-12-07 04:20 JST",
         "frames": 1,
         "blank": false
       }
@@ -417,8 +417,8 @@
     "Shiritori_fighter": {
       "shot": {
         "ok": true,
-        "fingerprint": "4090c1a9ef9c7a16",
-        "atJst": "2026-11-30 04:20 JST",
+        "fingerprint": "9db86a6c57a1eb89",
+        "atJst": "2026-12-07 04:20 JST",
         "frames": 1,
         "stabilized": false,
         "dismissed": "スタート",
@@ -426,8 +426,8 @@
       },
       "card": {
         "ok": true,
-        "fingerprint": "a5ae638dad3675ad",
-        "atJst": "2026-11-30 04:20 JST",
+        "fingerprint": "052c62ac3141b68b",
+        "atJst": "2026-12-07 04:20 JST",
         "frames": 1,
         "blank": false
       }
@@ -453,8 +453,8 @@
     "Reflection_Journal": {
       "shot": {
         "ok": true,
-        "fingerprint": "b83ac2236e2538eb",
-        "atJst": "2026-11-30 04:20 JST",
+        "fingerprint": "cd79bd2b3f022ad7",
+        "atJst": "2026-12-07 04:21 JST",
         "frames": 1,
         "stabilized": true,
         "dismissed": null,
@@ -462,8 +462,8 @@
       },
       "card": {
         "ok": true,
-        "fingerprint": "c9c72fb8686cf6bf",
-        "atJst": "2026-11-30 04:20 JST",
+        "fingerprint": "1cca770f17347546",
+        "atJst": "2026-12-07 04:21 JST",
         "frames": 1,
         "blank": false
       }
@@ -471,8 +471,8 @@
     "Townmap_Mikke": {
       "shot": {
         "ok": true,
-        "fingerprint": "497f67a8f7622865",
-        "atJst": "2026-11-30 04:19 JST",
+        "fingerprint": "c929da72ddcbd13d",
+        "atJst": "2026-12-07 04:20 JST",
         "frames": 1,
         "stabilized": true,
         "dismissed": null,
@@ -480,8 +480,8 @@
       },
       "card": {
         "ok": true,
-        "fingerprint": "ab26bd7e3638b56f",
-        "atJst": "2026-11-30 04:19 JST",
+        "fingerprint": "9d25eab9af47f918",
+        "atJst": "2026-12-07 04:20 JST",
         "frames": 1,
         "blank": false
       }
@@ -507,8 +507,8 @@
     "Online-Publisher-pro": {
       "shot": {
         "ok": true,
-        "fingerprint": "aa61a9a3adf48bb5",
-        "atJst": "2026-11-30 04:20 JST",
+        "fingerprint": "3a13132e24c868bd",
+        "atJst": "2026-12-07 04:21 JST",
         "frames": 1,
         "stabilized": true,
         "dismissed": null,
@@ -516,8 +516,8 @@
       },
       "card": {
         "ok": true,
-        "fingerprint": "77a57a8630f9ca19",
-        "atJst": "2026-11-30 04:20 JST",
+        "fingerprint": "1ffbf87b9c90bc50",
+        "atJst": "2026-12-07 04:21 JST",
         "frames": 1,
         "blank": false
       }
@@ -525,8 +525,8 @@
     "Gamification": {
       "shot": {
         "ok": true,
-        "fingerprint": "eec9d73dcca86376",
-        "atJst": "2026-11-30 04:18 JST",
+        "fingerprint": "45bae4ae2a5cbd24",
+        "atJst": "2026-12-07 04:19 JST",
         "frames": 1,
         "stabilized": true,
         "dismissed": null,
@@ -534,8 +534,8 @@
       },
       "card": {
         "ok": true,
-        "fingerprint": "d2f6588e2618ca0d",
-        "atJst": "2026-11-30 04:18 JST",
+        "fingerprint": "a7eb76518f4b292a",
+        "atJst": "2026-12-07 04:19 JST",
         "frames": 1,
         "blank": false
       }
@@ -543,8 +543,8 @@
     "Werewolf": {
       "shot": {
         "ok": true,
-        "fingerprint": "1487c4809419efbe",
-        "atJst": "2026-11-30 04:19 JST",
+        "fingerprint": "d4432254954c8d18",
+        "atJst": "2026-12-07 04:20 JST",
         "frames": 1,
         "stabilized": false,
         "dismissed": "開始",
@@ -552,8 +552,8 @@
       },
       "card": {
         "ok": true,
-        "fingerprint": "7a434c0bac599655",
-        "atJst": "2026-11-30 04:19 JST",
+        "fingerprint": "3c59cdaab8415023",
+        "atJst": "2026-12-07 04:20 JST",
         "frames": 1,
         "blank": false
       }
@@ -561,8 +561,8 @@
     "Gobblet": {
       "shot": {
         "ok": true,
-        "fingerprint": "7402358e05ce0fd6",
-        "atJst": "2026-11-30 04:18 JST",
+        "fingerprint": "bbc37efdf68416d2",
+        "atJst": "2026-12-07 04:21 JST",
         "frames": 1,
         "stabilized": true,
         "dismissed": null,
@@ -570,8 +570,8 @@
       },
       "card": {
         "ok": true,
-        "fingerprint": "31635f81fbb28f0a",
-        "atJst": "2026-11-30 04:18 JST",
+        "fingerprint": "3e72074e6f18af14",
+        "atJst": "2026-12-07 04:21 JST",
         "frames": 1,
         "blank": false
       }
@@ -579,8 +579,8 @@
     "NotebookSample_Generator": {
       "shot": {
         "ok": true,
-        "fingerprint": "871ab7390d66258f",
-        "atJst": "2026-11-30 04:18 JST",
+        "fingerprint": "a6e570dbc212d0a0",
+        "atJst": "2026-12-07 04:21 JST",
         "frames": 1,
         "stabilized": true,
         "dismissed": null,
@@ -588,8 +588,8 @@
       },
       "card": {
         "ok": true,
-        "fingerprint": "055f7107b5eef1aa",
-        "atJst": "2026-11-30 04:18 JST",
+        "fingerprint": "b5fa23960801fda9",
+        "atJst": "2026-12-07 04:21 JST",
         "frames": 1,
         "blank": false
       }
@@ -615,8 +615,8 @@
     "Music-production_studio": {
       "shot": {
         "ok": true,
-        "fingerprint": "68e8d8b9a515509b",
-        "atJst": "2026-11-30 04:19 JST",
+        "fingerprint": "a27fb20650554c92",
+        "atJst": "2026-12-07 04:21 JST",
         "frames": 1,
         "stabilized": true,
         "dismissed": null,
@@ -624,8 +624,8 @@
       },
       "card": {
         "ok": true,
-        "fingerprint": "2a260e9b641fa016",
-        "atJst": "2026-11-30 04:19 JST",
+        "fingerprint": "0065493aad30055d",
+        "atJst": "2026-12-07 04:21 JST",
         "frames": 1,
         "blank": false
       }
@@ -684,8 +684,8 @@
     "word_basket": {
       "shot": {
         "ok": true,
-        "fingerprint": "2d5534ee4be25e1c",
-        "atJst": "2026-11-30 04:19 JST",
+        "fingerprint": "a093d97a59527221",
+        "atJst": "2026-12-07 04:19 JST",
         "frames": 1,
         "stabilized": true,
         "dismissed": "スタート",
@@ -693,8 +693,8 @@
       },
       "card": {
         "ok": true,
-        "fingerprint": "17ad49a57dc32d45",
-        "atJst": "2026-11-30 04:19 JST",
+        "fingerprint": "1a067a44ef458bab",
+        "atJst": "2026-12-07 04:19 JST",
         "frames": 1,
         "blank": false
       }
@@ -717,8 +717,8 @@
     "Linker-Clipper": {
       "shot": {
         "ok": true,
-        "fingerprint": "4b0b2fa704278668",
-        "atJst": "2026-11-30 04:18 JST",
+        "fingerprint": "37a4781eb2eec678",
+        "atJst": "2026-12-07 04:21 JST",
         "frames": 1,
         "stabilized": true,
         "dismissed": null,
@@ -726,8 +726,8 @@
       },
       "card": {
         "ok": true,
-        "fingerprint": "0d500c33789e69af",
-        "atJst": "2026-11-30 04:18 JST",
+        "fingerprint": "8d44b09960451e8e",
+        "atJst": "2026-12-07 04:21 JST",
         "frames": 1,
         "blank": false
       }
@@ -783,14 +783,14 @@
     "Blackboard_Timer": {
       "shot": {
         "ok": false,
-        "fingerprint": "91e109f17d5a6733",
-        "atJst": "2026-11-30 04:19 JST",
+        "fingerprint": "ec74ea0a8c9f3031",
+        "atJst": "2026-12-07 04:21 JST",
         "reason": "GitHub Pages がありません"
       },
       "card": {
         "ok": true,
-        "fingerprint": "d67c7b54a6630be3",
-        "atJst": "2026-11-30 04:19 JST",
+        "fingerprint": "07bff5f42dd67be2",
+        "atJst": "2026-12-07 04:21 JST",
         "frames": 1,
         "blank": false
       }
@@ -813,8 +813,8 @@
     "Moral_note": {
       "shot": {
         "ok": true,
-        "fingerprint": "b6298f702258ed35",
-        "atJst": "2026-11-30 04:21 JST",
+        "fingerprint": "e72b93a6e56c8de0",
+        "atJst": "2026-12-07 04:21 JST",
         "frames": 1,
         "stabilized": true,
         "dismissed": null,
@@ -822,8 +822,8 @@
       },
       "card": {
         "ok": true,
-        "fingerprint": "62e3ce9e414bab2b",
-        "atJst": "2026-11-30 04:21 JST",
+        "fingerprint": "f55917fc4f3bea0c",
+        "atJst": "2026-12-07 04:21 JST",
         "frames": 1,
         "blank": false
       }
@@ -846,8 +846,8 @@
     "Shared-Folder-Sync": {
       "shot": {
         "ok": true,
-        "fingerprint": "21a4f134d1ad2953",
-        "atJst": "2026-11-30 04:19 JST",
+        "fingerprint": "87aaacf654d582c7",
+        "atJst": "2026-12-07 04:20 JST",
         "frames": 1,
         "stabilized": true,
         "dismissed": null,
@@ -855,8 +855,8 @@
       },
       "card": {
         "ok": true,
-        "fingerprint": "e2002091dcf0c4d8",
-        "atJst": "2026-11-30 04:19 JST",
+        "fingerprint": "09ba18a87b3084b3",
+        "atJst": "2026-12-07 04:20 JST",
         "frames": 1,
         "blank": false
       }
@@ -909,8 +909,8 @@
     "tsubomi-learning": {
       "shot": {
         "ok": true,
-        "fingerprint": "5fbd23b58bebe626",
-        "atJst": "2026-11-30 04:18 JST",
+        "fingerprint": "9a7f439babd89b63",
+        "atJst": "2026-12-07 04:19 JST",
         "frames": 1,
         "stabilized": true,
         "dismissed": null,
@@ -918,8 +918,8 @@
       },
       "card": {
         "ok": true,
-        "fingerprint": "2ae515fdf79309d0",
-        "atJst": "2026-11-30 04:18 JST",
+        "fingerprint": "7959ca371689f3b0",
+        "atJst": "2026-12-07 04:19 JST",
         "frames": 1,
         "blank": false
       }
@@ -927,8 +927,8 @@
     "JIDOSHA_ZUKAN": {
       "shot": {
         "ok": true,
-        "fingerprint": "dff34d610d72a670",
-        "atJst": "2026-11-30 04:18 JST",
+        "fingerprint": "eb561a953767eeea",
+        "atJst": "2026-12-07 04:21 JST",
         "frames": 1,
         "stabilized": true,
         "dismissed": null,
@@ -936,8 +936,8 @@
       },
       "card": {
         "ok": true,
-        "fingerprint": "dfd6d6ce1a8ff3fb",
-        "atJst": "2026-11-30 04:18 JST",
+        "fingerprint": "41fabde99abd4923",
+        "atJst": "2026-12-07 04:21 JST",
         "frames": 1,
         "blank": false
       }
@@ -945,8 +945,8 @@
     "Hiding-animal": {
       "shot": {
         "ok": true,
-        "fingerprint": "f36277c7351fbd0e",
-        "atJst": "2026-11-30 04:18 JST",
+        "fingerprint": "5e4de164727dc484",
+        "atJst": "2026-12-07 04:21 JST",
         "frames": 1,
         "stabilized": true,
         "dismissed": null,
@@ -954,8 +954,8 @@
       },
       "card": {
         "ok": true,
-        "fingerprint": "b44f60aa20803e43",
-        "atJst": "2026-11-30 04:18 JST",
+        "fingerprint": "83901a3ab405eed0",
+        "atJst": "2026-12-07 04:21 JST",
         "frames": 1,
         "blank": false
       }
