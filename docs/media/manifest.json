@@ -1,7 +1,7 @@
 {
   "version": 1,
   "cardTemplateSha": "08d5ce0b1e2d866c",
-  "updatedAtJst": "2026-12-07 04:21 JST",
+  "updatedAtJst": "2026-12-14 11:22 JST",
   "apps": {
     "KEISAN-BLOCK": {
       "shot": {
@@ -956,6 +956,24 @@
         "ok": true,
         "fingerprint": "83901a3ab405eed0",
         "atJst": "2026-12-07 04:21 JST",
+        "frames": 1,
+        "blank": false
+      }
+    },
+    "animals-baby": {
+      "shot": {
+        "ok": true,
+        "fingerprint": "1bbccf813079c6fa",
+        "atJst": "2026-12-14 11:22 JST",
+        "frames": 1,
+        "stabilized": true,
+        "dismissed": null,
+        "reason": null
+      },
+      "card": {
+        "ok": true,
+        "fingerprint": "91a1236d28a874dd",
+        "atJst": "2026-12-14 11:22 JST",
         "frames": 1,
         "blank": false
       }
