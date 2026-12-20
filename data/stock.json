@@ -1,133 +1,51 @@
 {
-  "generatedAt": "2026-12-14T02:24:58.214Z",
-  "generatedAtJst": "2026-12-14 11:24 JST",
-  "weekId": "2026-W52",
+  "generatedAt": "2026-12-20T16:00:38.927Z",
+  "generatedAtJst": "2026-12-21 01:00 JST",
+  "weekId": "2026-W53",
   "posts": [
     {
-      "id": "stock-2026-W52-1",
+      "id": "stock-2026-W53-1",
       "date": "",
       "weekday": "",
       "slot": "stock",
       "slotLabel": "予備",
       "hour": 0,
       "minute": 0,
-      "theme": "tips",
-      "themeLabel": "使い方Tips",
-      "repo": "DigitalCloset",
-      "body": "毎朝の出勤前に何を着るか迷い、気づけばいつも同じ服を選んでしまうことがあります。わたしはカレンダーに直近の着用記録を残し、手持ち服の出番を確認してから選ぶようにしています。慌ただしい学期末の朝でも迷わず支度が整うと思います。",
-      "hook": "confess",
-      "hashtags": [
-        "クローゼット管理",
-        "校務効率化",
-        "教員の日常"
-      ],
-      "url": "https://digitalcloset.giga-school.com/",
-      "steps": [
-        {
-          "kind": "main",
-          "label": "本文",
-          "text": "毎朝の出勤前に何を着るか迷い、気づけばいつも同じ服を選んでしまうことがあります。わたしはカレンダーに直近の着用記録を残し、手持ち服の出番を確認してから選ぶようにしています。慌ただしい学期末の朝でも迷わず支度が整うと思います。\n\n#クローゼット管理 #校務効率化 #教員の日常",
-          "weightedLength": 267
-        },
-        {
-          "kind": "link",
-          "label": "リンクの返信",
-          "text": "アプリはこちらです。ブラウザで開くだけで使えます。\nhttps://digitalcloset.giga-school.com/",
-          "weightedLength": 74
-        }
-      ],
-      "text": "毎朝の出勤前に何を着るか迷い、気づけばいつも同じ服を選んでしまうことがあります。わたしはカレンダーに直近の着用記録を残し、手持ち服の出番を確認してから選ぶようにしています。慌ただしい学期末の朝でも迷わず支度が整うと思います。\n\n#クローゼット管理 #校務効率化 #教員の日常",
-      "media": "media/DigitalCloset-card.png",
-      "weightedLength": 267,
-      "alternatives": [],
-      "pickedBy": null,
-      "pickReason": null,
-      "reprise": null
-    },
-    {
-      "id": "stock-2026-W52-2",
-      "date": "",
-      "weekday": "",
-      "slot": "stock",
-      "slotLabel": "予備",
-      "hour": 0,
-      "minute": 0,
-      "theme": "insight",
-      "themeLabel": "教育×AIの気づき",
-      "repo": "KAKE_Master",
-      "body": "苦手な計算カードを後回しにさせない仕組みをAIと考えました。九九の練習では「できた」カードばかりめくって満足しがちです。すべて正解するまで山の下に戻る反復の仕掛けを組むことで、冬休みの反復練習でも自立して弱点に向き合える教材になればと考えています。",
+      "theme": "making",
+      "themeLabel": "開発の裏側",
+      "repo": "Qalc",
+      "body": "画面拡大150%でもテンキーが隠れない設計にしました。\nChromebookの画面を拡大して使う子が、入力キーが枠外にはみ出して押せなくなる場面があります。外部通信をゼロにし、画面比率が変わってもキーが崩れないように作りました。帯タイムの計算練習が止まらないはずです。",
       "hook": "reason",
       "hashtags": [
-        "九九",
         "算数",
-        "冬休みの宿題"
+        "GIGAスクール",
+        "Qalc"
       ],
-      "url": "https://kake-master.giga-school.com/",
+      "url": "https://qalc.giga-school.com/",
       "steps": [
         {
           "kind": "main",
           "label": "本文",
-          "text": "苦手な計算カードを後回しにさせない仕組みをAIと考えました。九九の練習では「できた」カードばかりめくって満足しがちです。すべて正解するまで山の下に戻る反復の仕掛けを組むことで、冬休みの反復練習でも自立して弱点に向き合える教材になればと考えています。\n\n#九九 #算数 #冬休みの宿題",
-          "weightedLength": 273
+          "text": "画面拡大150%でもテンキーが隠れない設計にしました。\nChromebookの画面を拡大して使う子が、入力キーが枠外にはみ出して押せなくなる場面があります。外部通信をゼロにし、画面比率が変わってもキーが崩れないように作りました。帯タイムの計算練習が止まらないはずです。\n\n#算数 #GIGAスクール #Qalc",
+          "weightedLength": 280
         },
         {
           "kind": "link",
           "label": "リンクの返信",
-          "text": "実物はこちらです。インストールは要りません。\nhttps://kake-master.giga-school.com/",
+          "text": "実物はこちらです。インストールは要りません。\nhttps://qalc.giga-school.com/",
           "weightedLength": 68
         }
       ],
-      "text": "苦手な計算カードを後回しにさせない仕組みをAIと考えました。九九の練習では「できた」カードばかりめくって満足しがちです。すべて正解するまで山の下に戻る反復の仕掛けを組むことで、冬休みの反復練習でも自立して弱点に向き合える教材になればと考えています。\n\n#九九 #算数 #冬休みの宿題",
-      "media": "media/KAKE_Master-card.png",
-      "weightedLength": 273,
+      "text": "画面拡大150%でもテンキーが隠れない設計にしました。\nChromebookの画面を拡大して使う子が、入力キーが枠外にはみ出して押せなくなる場面があります。外部通信をゼロにし、画面比率が変わってもキーが崩れないように作りました。帯タイムの計算練習が止まらないはずです。\n\n#算数 #GIGAスクール #Qalc",
+      "media": "media/Qalc-card.png",
+      "weightedLength": 280,
       "alternatives": [],
       "pickedBy": null,
       "pickReason": null,
       "reprise": null
     },
     {
-      "id": "stock-2026-W52-3",
-      "date": "",
-      "weekday": "",
-      "slot": "stock",
-      "slotLabel": "予備",
-      "hour": 0,
-      "minute": 0,
-      "theme": "pain",
-      "themeLabel": "困りごと→解決",
-      "repo": "Keisan-Card",
-      "body": "紙のカードでは5分かかった間違え直しが、画面上ならその場ですぐ終わります。紙だと間違えた札の仕分けを1年生自身でやり直すのが難しく、徹底できませんでした。今は誤答だけが自動で最後に再出題される仕組みにし、冬休みも自力で解き直せる形にしています。",
-      "hook": "contrast",
-      "hashtags": [
-        "計算カード",
-        "小1算数",
-        "反復練習"
-      ],
-      "url": "https://keisan-card.giga-school.com/",
-      "steps": [
-        {
-          "kind": "main",
-          "label": "本文",
-          "text": "紙のカードでは5分かかった間違え直しが、画面上ならその場ですぐ終わります。紙だと間違えた札の仕分けを1年生自身でやり直すのが難しく、徹底できませんでした。今は誤答だけが自動で最後に再出題される仕組みにし、冬休みも自力で解き直せる形にしています。\n\n#計算カード #小1算数 #反復練習",
-          "weightedLength": 274
-        },
-        {
-          "kind": "link",
-          "label": "リンクの返信",
-          "text": "こちらで公開しています。無料で、そのまま授業で使えます。\nhttps://keisan-card.giga-school.com/",
-          "weightedLength": 80
-        }
-      ],
-      "text": "紙のカードでは5分かかった間違え直しが、画面上ならその場ですぐ終わります。紙だと間違えた札の仕分けを1年生自身でやり直すのが難しく、徹底できませんでした。今は誤答だけが自動で最後に再出題される仕組みにし、冬休みも自力で解き直せる形にしています。\n\n#計算カード #小1算数 #反復練習",
-      "media": "media/Keisan-Card-card.png",
-      "weightedLength": 274,
-      "alternatives": [],
-      "pickedBy": null,
-      "pickReason": null,
-      "reprise": null
-    },
-    {
-      "id": "stock-2026-W52-4",
+      "id": "stock-2026-W53-2",
       "date": "",
       "weekday": "",
       "slot": "stock",
@@ -136,80 +54,39 @@
       "minute": 0,
       "theme": "update",
       "themeLabel": "アップデート報告",
-      "repo": "Shapes_Canvas",
-      "body": "低学年の指先では、画面の小さな頂点をつまんで動かすのが困難でした。そこで操作ポイントの判定を大きく広げ、漢字すべてにふりがなを付け直しました。45分の算数の授業で操作の説明に手間取らず、子どもたちが自力で図形作りに没頭できればと考えています。",
-      "hook": "confess",
+      "repo": "Typa",
+      "body": "開いた瞬間に前回の中断箇所から、0タップですぐ打てるように直しました。\n給食の配膳待ちなどの短い隙間時間では、メニュー画面を数回押すだけで練習を諦めてしまうことがあります。数問打って途中で閉じても記録が消えないので、無理なく続けられると思います。",
+      "hook": "number",
       "hashtags": [
-        "算数",
-        "図形学習",
-        "GIGAスクール"
+        "タイピング",
+        "Chromebook",
+        "Typa"
       ],
-      "url": "https://shapes-canvas.giga-school.com/",
+      "url": "https://typa.giga-school.com/",
       "steps": [
         {
           "kind": "main",
           "label": "本文",
-          "text": "低学年の指先では、画面の小さな頂点をつまんで動かすのが困難でした。そこで操作ポイントの判定を大きく広げ、漢字すべてにふりがなを付け直しました。45分の算数の授業で操作の説明に手間取らず、子どもたちが自力で図形作りに没頭できればと考えています。\n\n#算数 #図形学習 #GIGAスクール",
-          "weightedLength": 271
+          "text": "開いた瞬間に前回の中断箇所から、0タップですぐ打てるように直しました。\n給食の配膳待ちなどの短い隙間時間では、メニュー画面を数回押すだけで練習を諦めてしまうことがあります。数問打って途中で閉じても記録が消えないので、無理なく続けられると思います。\n\n#タイピング #Chromebook #Typa",
+          "weightedLength": 275
         },
         {
           "kind": "link",
           "label": "リンクの返信",
-          "text": "使ってみたい方はこちらからどうぞ。登録は要りません。\nhttps://shapes-canvas.giga-school.com/",
-          "weightedLength": 76
+          "text": "こちらで公開しています。無料で、そのまま授業で使えます。\nhttps://typa.giga-school.com/",
+          "weightedLength": 80
         }
       ],
-      "text": "低学年の指先では、画面の小さな頂点をつまんで動かすのが困難でした。そこで操作ポイントの判定を大きく広げ、漢字すべてにふりがなを付け直しました。45分の算数の授業で操作の説明に手間取らず、子どもたちが自力で図形作りに没頭できればと考えています。\n\n#算数 #図形学習 #GIGAスクール",
-      "media": "media/Shapes_Canvas-card.png",
-      "weightedLength": 271,
+      "text": "開いた瞬間に前回の中断箇所から、0タップですぐ打てるように直しました。\n給食の配膳待ちなどの短い隙間時間では、メニュー画面を数回押すだけで練習を諦めてしまうことがあります。数問打って途中で閉じても記録が消えないので、無理なく続けられると思います。\n\n#タイピング #Chromebook #Typa",
+      "media": "media/Typa-card.png",
+      "weightedLength": 275,
       "alternatives": [],
       "pickedBy": null,
       "pickReason": null,
       "reprise": null
     },
     {
-      "id": "stock-2026-W52-5",
-      "date": "",
-      "weekday": "",
-      "slot": "stock",
-      "slotLabel": "予備",
-      "hour": 0,
-      "minute": 0,
-      "theme": "insight",
-      "themeLabel": "教育×AIの気づき",
-      "repo": "Homework_barcordreader",
-      "body": "毎朝の宿題チェックと健康観察だけで、朝の10分を使い切っていませんか。AIと確認画面を設計する中で、集計よりも子どもと交わす挨拶に時間を残すべきだと気づきました。番号入力で提出確認を済ませ、休み明けも児童の小さな表情の変化を見取る余裕を作りたいです。",
-      "hook": "question",
-      "hashtags": [
-        "学級経営",
-        "校務効率化",
-        "朝の会"
-      ],
-      "url": "https://homework-barcordreader.giga-school.com/",
-      "steps": [
-        {
-          "kind": "main",
-          "label": "本文",
-          "text": "毎朝の宿題チェックと健康観察だけで、朝の10分を使い切っていませんか。AIと確認画面を設計する中で、集計よりも子どもと交わす挨拶に時間を残すべきだと気づきました。番号入力で提出確認を済ませ、休み明けも児童の小さな表情の変化を見取る余裕を作りたいです。\n\n#学級経営 #校務効率化 #朝の会",
-          "weightedLength": 277
-        },
-        {
-          "kind": "link",
-          "label": "リンクの返信",
-          "text": "アプリはこちらです。ブラウザで開くだけで使えます。\nhttps://homework-barcordreader.giga-school.com/",
-          "weightedLength": 74
-        }
-      ],
-      "text": "毎朝の宿題チェックと健康観察だけで、朝の10分を使い切っていませんか。AIと確認画面を設計する中で、集計よりも子どもと交わす挨拶に時間を残すべきだと気づきました。番号入力で提出確認を済ませ、休み明けも児童の小さな表情の変化を見取る余裕を作りたいです。\n\n#学級経営 #校務効率化 #朝の会",
-      "media": "media/Homework_barcordreader-card.png",
-      "weightedLength": 277,
-      "alternatives": [],
-      "pickedBy": null,
-      "pickReason": null,
-      "reprise": null
-    },
-    {
-      "id": "stock-2026-W52-8",
+      "id": "stock-2026-W53-6",
       "date": "",
       "weekday": "",
       "slot": "stock",
@@ -218,73 +95,73 @@
       "minute": 0,
       "theme": "tips",
       "themeLabel": "使い方Tips",
-      "repo": "Ice_slide-puzzle",
-      "body": "学期末のすきま時間、準備なしで2人ペアの静かな対戦を作りたい場面。わたしは端末1台を机の真ん中に置き、オフラインの対戦パズルを開かせています。サイコロボタンで初期配置が変わるため、順番待ちの数分間でも飽きずに熱中できる過ごし方になると思います。",
+      "repo": "KAKE_Master",
+      "body": "九九の練習は、あえて「ふたりでもんだい」モードで1台を交代で使っています。\n1人だと苦手な段を無意識に飛ばしがちですが、ペアで声に出して確認し合うと曖昧な部分に気付けます。間違えたカードだけが自動で山に戻る仕組みなので、3学期の定着確認に役立つと思います。",
       "hook": "scene",
       "hashtags": [
-        "学級レク",
-        "お楽しみ会",
-        "学級経営"
+        "九九",
+        "算数",
+        "計算カード"
       ],
-      "url": "https://ice-slide-puzzle.giga-school.com/",
+      "url": "https://kake-master.giga-school.com/",
       "steps": [
         {
           "kind": "main",
           "label": "本文",
-          "text": "学期末のすきま時間、準備なしで2人ペアの静かな対戦を作りたい場面。わたしは端末1台を机の真ん中に置き、オフラインの対戦パズルを開かせています。サイコロボタンで初期配置が変わるため、順番待ちの数分間でも飽きずに熱中できる過ごし方になると思います。\n\n#学級レク #お楽しみ会 #学級経営",
-          "weightedLength": 275
+          "text": "九九の練習は、あえて「ふたりでもんだい」モードで1台を交代で使っています。\n1人だと苦手な段を無意識に飛ばしがちですが、ペアで声に出して確認し合うと曖昧な部分に気付けます。間違えたカードだけが自動で山に戻る仕組みなので、3学期の定着確認に役立つと思います。\n\n#九九 #算数 #計算カード",
+          "weightedLength": 277
         },
         {
           "kind": "link",
           "label": "リンクの返信",
-          "text": "使ってみたい方はこちらからどうぞ。登録は要りません。\nhttps://ice-slide-puzzle.giga-school.com/",
-          "weightedLength": 76
+          "text": "こちらで公開しています。無料で、そのまま授業で使えます。\nhttps://kake-master.giga-school.com/",
+          "weightedLength": 80
         }
       ],
-      "text": "学期末のすきま時間、準備なしで2人ペアの静かな対戦を作りたい場面。わたしは端末1台を机の真ん中に置き、オフラインの対戦パズルを開かせています。サイコロボタンで初期配置が変わるため、順番待ちの数分間でも飽きずに熱中できる過ごし方になると思います。\n\n#学級レク #お楽しみ会 #学級経営",
-      "media": "media/Ice_slide-puzzle-card.png",
-      "weightedLength": 275,
+      "text": "九九の練習は、あえて「ふたりでもんだい」モードで1台を交代で使っています。\n1人だと苦手な段を無意識に飛ばしがちですが、ペアで声に出して確認し合うと曖昧な部分に気付けます。間違えたカードだけが自動で山に戻る仕組みなので、3学期の定着確認に役立つと思います。\n\n#九九 #算数 #計算カード",
+      "media": "media/KAKE_Master-card.png",
+      "weightedLength": 277,
       "alternatives": [],
       "pickedBy": null,
       "pickReason": null,
       "reprise": null
     },
     {
-      "id": "stock-2026-W52-9",
+      "id": "stock-2026-W53-9",
       "date": "",
       "weekday": "",
       "slot": "stock",
       "slotLabel": "予備",
       "hour": 0,
       "minute": 0,
-      "theme": "insight",
-      "themeLabel": "教育×AIの気づき",
-      "repo": "PhysicalEducation_note",
-      "body": "体育のめあてを書かせると、毎回「たくさん走る」ばかり選ばれていました。AIと振り返りの仕組みを考える中で、「見る」「支える」などの視点を可視化する必要性に気づきました。運動が苦手な子も多様な関わり方に気づけるような支援の形を模索していきたいです。",
-      "hook": "confess",
+      "theme": "pain",
+      "themeLabel": "困りごと→解決",
+      "repo": "Reversi",
+      "body": "休み時間の残り5分でリバーシを始めると、最後まで終わらず片付けに遅れる場面。\nチャイムが鳴って途中で投げ出すのを防ぐため、盤面を4×4の小ささに変更して遊べるようにしました。これなら数分で決着がつき、次の授業の準備にも落ち着いて向かえると思います。",
+      "hook": "scene",
       "hashtags": [
-        "小学校体育",
-        "振り返り",
-        "めあて"
+        "リバーシ",
+        "Chromebook",
+        "学級経営"
       ],
-      "url": "https://physicaleducation-note.giga-school.com/",
+      "url": "https://reversi.giga-school.com/",
       "steps": [
         {
           "kind": "main",
           "label": "本文",
-          "text": "体育のめあてを書かせると、毎回「たくさん走る」ばかり選ばれていました。AIと振り返りの仕組みを考える中で、「見る」「支える」などの視点を可視化する必要性に気づきました。運動が苦手な子も多様な関わり方に気づけるような支援の形を模索していきたいです。\n\n#小学校体育 #振り返り #めあて",
-          "weightedLength": 275
+          "text": "休み時間の残り5分でリバーシを始めると、最後まで終わらず片付けに遅れる場面。\nチャイムが鳴って途中で投げ出すのを防ぐため、盤面を4×4の小ささに変更して遊べるようにしました。これなら数分で決着がつき、次の授業の準備にも落ち着いて向かえると思います。\n\n#リバーシ #Chromebook #学級経営",
+          "weightedLength": 276
         },
         {
           "kind": "link",
           "label": "リンクの返信",
-          "text": "アプリはこちらです。ブラウザで開くだけで使えます。\nhttps://physicaleducation-note.giga-school.com/",
-          "weightedLength": 74
+          "text": "実物はこちらです。インストールは要りません。\nhttps://reversi.giga-school.com/",
+          "weightedLength": 68
         }
       ],
-      "text": "体育のめあてを書かせると、毎回「たくさん走る」ばかり選ばれていました。AIと振り返りの仕組みを考える中で、「見る」「支える」などの視点を可視化する必要性に気づきました。運動が苦手な子も多様な関わり方に気づけるような支援の形を模索していきたいです。\n\n#小学校体育 #振り返り #めあて",
-      "media": "media/PhysicalEducation_note-card.png",
-      "weightedLength": 275,
+      "text": "休み時間の残り5分でリバーシを始めると、最後まで終わらず片付けに遅れる場面。\nチャイムが鳴って途中で投げ出すのを防ぐため、盤面を4×4の小ささに変更して遊べるようにしました。これなら数分で決着がつき、次の授業の準備にも落ち着いて向かえると思います。\n\n#リバーシ #Chromebook #学級経営",
+      "media": "media/Reversi-card.png",
+      "weightedLength": 276,
       "alternatives": [],
       "pickedBy": null,
       "pickReason": null,
