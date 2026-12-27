@@ -1,7 +1,7 @@
 {
   "version": 1,
   "cardTemplateSha": "08d5ce0b1e2d866c",
-  "updatedAtJst": "2026-12-21 00:58 JST",
+  "updatedAtJst": "2026-12-28 02:18 JST",
   "apps": {
     "KEISAN-BLOCK": {
       "shot": {
@@ -114,8 +114,8 @@
     "SchoolPlan_Editor": {
       "shot": {
         "ok": true,
-        "fingerprint": "6eafb7bc7711e689",
-        "atJst": "2026-12-07 04:19 JST",
+        "fingerprint": "d67696ad110fd546",
+        "atJst": "2026-12-28 02:18 JST",
         "frames": 1,
         "stabilized": false,
         "dismissed": null,
@@ -123,8 +123,8 @@
       },
       "card": {
         "ok": true,
-        "fingerprint": "bf86ee4077741829",
-        "atJst": "2026-12-07 04:19 JST",
+        "fingerprint": "6a1833224776cf13",
+        "atJst": "2026-12-28 02:18 JST",
         "frames": 1,
         "blank": false
       }
