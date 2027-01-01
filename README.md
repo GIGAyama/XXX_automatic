@@ -302,6 +302,7 @@ npm run generate -- --dry-run            # ④ 生成（保存せず画面に出
 npm run note:repo -- --dry-run           # ①'' 用意された記事を見にいく（保存しない）
 npm run note:repo -- --repo KANJI_Town   # 1件だけ取り込む
 npm run lint:drafts                      # 検査
+npm run lint:drafts -- --file my.json    # 自分で書いた下書きを、同じ基準で検査する（形は scripts/lint-drafts.mjs）
 npm run build                            # ⑤ ランチャー用データ＋アプリ一覧＋SWの版
 npm run serve                            # http://localhost:8000 で確認
 npm run check                            # 品質ゲート

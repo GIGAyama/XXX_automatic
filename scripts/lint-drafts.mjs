@@ -6,6 +6,7 @@
  *   node scripts/lint-drafts.mjs --week 2026-W34
  *   node scripts/lint-drafts.mjs --all           … data/queue/ 全部
  *   node scripts/lint-drafts.mjs --fix           … 落ちた枠を、検査を通る別の案に差し替える
+ *   node scripts/lint-drafts.mjs --file <path>   … data/queue/ の外で書いた下書きを検査する（書きかえない）
  *
  * generate-week.mjs は生成中にも同じ検査をしているので、
  * ここは「後から guardrails.json を厳しくしたときに、
@@ -29,6 +30,7 @@
  */
 import { pathToFileURL } from 'node:url';
 import fs from 'node:fs';
+import path from 'node:path';
 import { fail, info, loadConfig, parseArgs, paths, readJson, rel, writeJson } from './lib/io.mjs';
 import { isoWeekId, jstDateString, nextWeekDates } from './lib/jst.mjs';
 import { lintAlternative, lintPost } from './lib/lint.mjs';
@@ -37,6 +39,11 @@ import { composeSteps, seedFrom } from './lib/x-text.mjs';
 function main() {
     const args = parseArgs();
     const { guardrails, monetization } = loadConfig();
+
+    if (args.file) {
+        lintFile(path.resolve(String(args.file)), guardrails, monetization);
+        return;
+    }
 
     const dir = paths.data('queue');
     if (!fs.existsSync(dir)) {
@@ -129,6 +136,37 @@ function main() {
         );
     }
 
+    info('すべて合格しました。');
+}
+
+/**
+ * data/queue/ の外で書いた下書きを検査する（--file）。
+ *
+ *   { "posts": [{ "body": "本文", "url": "https://…", "hashtags": ["算数", "小学校"] }] }
+ *   つづきがあれば "thread": ["…"] に並べる。"id" が無ければ、上から 1・2・3 と数える。
+ *
+ * 本文・URL・タグを分けて受けとり、生成のときと同じ手で組んでから検査する。
+ * つないだ1つの文で受けとると、古い形の投稿とみなされて、本文に URL があっても通ってしまう。
+ *
+ * ⚠️ 1件も読めなければ落とす。「問題あり 0 件」だけでは、合格と区別がつかない。
+ */
+function lintFile(file, guardrails, monetization) {
+    if (!fs.existsSync(file)) fail(`ファイルが見つかりません: ${file}`);
+    const { posts } = readJson(file);
+    if (!Array.isArray(posts) || posts.length === 0) fail(`posts に下書きが1件もありません: ${file}`);
+
+    let failed = 0;
+    for (const [i, { id = String(i + 1), body, thread = [], url, hashtags = [] }] of posts.entries()) {
+        const placement = guardrails.urlPlacement ?? 'reply';
+        const post = { id, steps: composeSteps({ body, thread, url, hashtags, placement, seed: seedFrom(id) }) };
+        const problems = lintPost(post, guardrails, monetization);
+        info(`   ${problems.length === 0 ? '✓' : '✖'} ${id} [${post.weightedLength ?? 0}/${guardrails.maxWeightedLength}]`);
+        for (const p of problems) info(`       ${p}`);
+        if (problems.length > 0) failed += 1;
+    }
+
+    info(`\n検査 ${posts.length} 件、問題あり ${failed} 件`);
+    if (failed > 0) fail(`${failed} 件が検査を通りませんでした（基準は config/guardrails.json）`);
     info('すべて合格しました。');
 }
 
