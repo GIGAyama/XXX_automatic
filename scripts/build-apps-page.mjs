@@ -161,7 +161,7 @@ ${list.map((app) => appCard(app, accounts)).join('\n')}
 ${sections}
 
   <footer class="foot">
-    <p>この一覧は毎週自動で作りなおしています（最終更新: ${escapeHtml(stamp)}）。</p>
+    <p>この一覧は自動で作っています（最終更新: ${escapeHtml(stamp)}）。</p>
     <p><a href="${escapeHtml(launcherUrlOf(accounts))}">投稿ランチャー</a> ・
        <a href="https://github.com/${escapeHtml(accounts.githubOwner)}">GitHub</a> ・
        <a href="terms.html">利用規約</a> ・

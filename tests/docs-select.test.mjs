@@ -91,6 +91,38 @@ test('下書きが1件も無いときは、その旨を出す', () => {
     assert.match(message, /下書きがまだありません/);
 });
 
+test('今週ぶんが1件も無いときは「出し終わりました」とねぎらわない', () => {
+    // 週は変わったのに、その週の下書きが来ていない状態。
+    const old = [post('old', '2026-08-03', { weekId: PAST })];
+    const none = emptyMessageFor({ view: 'week', posts: old, state: {}, today: '2026-08-10', activeWeeks: active });
+    assert.match(none, /今週ぶんの下書きはありません/);
+
+    const done = emptyMessageFor({ view: 'week', posts: [post('a', '2026-08-10')], state: { a: { done: true } }, today: '2026-08-10', activeWeeks: active });
+    assert.match(done, /出し終わりました/);
+});
+
+test('休止中は「日曜の夜に用意されます」と約束しない', () => {
+    const at = { state: {}, today: '2026-08-10', activeWeeks: active };
+    const old = [post('old', '2026-08-03', { weekId: PAST })];
+    // 1件も無い・今日の予定が無い・今週ぶんが無い
+    for (const [view, posts] of [['today', []], ['today', old], ['week', old]]) {
+        const resting = emptyMessageFor({ view, posts, ...at, restingSince: '2026-08-09' });
+        assert.match(resting, /休止中です（2026-08-09 から）/);
+        assert.doesNotMatch(resting, /日曜/);
+
+        const running = emptyMessageFor({ view, posts, ...at, restingSince: null });
+        assert.match(running, /日曜の夜に翌週ぶんが自動で用意されます/);
+    }
+});
+
+test('休止中のひとことは、出さなかったぶんの数で急かさない', () => {
+    // 新しい週に入れかわらないので、数えると「今日はあと 2 件」のまま二度と減らない。
+    const posts = [post('a', '2026-08-09'), post('b', '2026-08-10')];
+    const at = { posts, state: {}, today: '2026-12-01', activeWeeks: active };
+    assert.equal(summaryOf({ ...at, restingSince: '2026-08-11' }), '毎週の下書きづくりは休止中です');
+    assert.match(summaryOf({ ...at, restingSince: null }), /あと 2 件/);
+});
+
 test('あすが次の予定なら「あす」と書く', () => {
     const posts = [post('a', '2026-08-11')];
     const message = emptyMessageFor({ view: 'today', posts, state: {}, today: '2026-08-10', activeWeeks: active });

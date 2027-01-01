@@ -15,6 +15,7 @@ import path from 'node:path';
 
 /**
  * 壊しかたの一覧。正本の検査38件のうち、このリポジトリの木で壊せるものを並べる。
+ * このリポジトリだけの検査（自動の予定）は、いちばん下に置く。
  *
  * ⚠️ 旧IDを機械的に置き換えただけの変異は当たらない。
  *    「正本が何を見ているか」を読んでから書くこと（standards/docs/gate-forks.md）。
@@ -106,6 +107,25 @@ export const BREAKS = [
     // ⚠️ 入口の index.html に <img> は1枚も無い。画像を並べるのは apps.html である。
     //    index.html を狙っても「見るものが無い」ので、確かめたことにならない。
     { id: 'F_IMG_DIMENSIONS', file: 'docs/apps.html', apply: (s) => s.replace(/(<img\b[^>]*?)\s+width="[^"]*"\s+height="[^"]*"/, '$1') },
+
+    // ── 自動の予定（このリポジトリだけの検査。scripts/lib/schedule.mjs）
+    // ⚠️ いまの状態をひっくり返す形で壊すこと。「休止中なのに cron がある」とだけ書くと、
+    //    再開した日から壊し方が当たらなくなり、正しく再開したのにここが赤くなる。
+    {
+        id: 'SCHEDULE_MISMATCH',
+        file: 'config/slots.json',
+        apply: (s) => s.replace(/("restingSince": )(null|"[^"]*")/, (_, key, now) => key + (now === 'null' ? '"2027-01-02"' : 'null')),
+    },
+    {
+        id: 'SCHEDULE_MISMATCH',
+        file: '.github/workflows/weekly.yml',
+        apply: (s) => s.replace(/^( *)(# *)?(- cron:)/m, (_, indent, off, cron) => indent + (off ? '' : '# ') + cron),
+    },
+    {
+        id: 'SLOT_NOT_NOTIFIED',
+        file: 'config/slots.json',
+        apply: (s) => s.replace('"slots": [', '"slots": [\n    { "id": "noon", "label": "昼", "hour": 12, "minute": 0 },'),
+    },
 ];
 
 /**

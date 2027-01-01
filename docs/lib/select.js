@@ -55,8 +55,22 @@ export function todaysPool({ posts, today, activeWeeks = null }) {
   return posts.filter((p) => active(p) && p.date <= today);
 }
 
+/**
+ * 下書きが無いときに添える「このあとどうなるか」。
+ *
+ * 毎週の下書きづくりを休んでいるあいだ（config/slots.json の restingSince）に
+ * 「日曜の夜に用意されます」と出すと、来ないものを待たせることになる。
+ * 無いのは故障ではないので、休んでいることだけを伝える。
+ */
+export function whatComesNext(restingSince, whenRunning) {
+  return restingSince ? `毎週の下書きづくりは休止中です（${restingSince} から）。` : whenRunning;
+}
+
 /** ヘッダーのひとこと。一覧と同じ定義から数える。 */
-export function summaryOf({ posts, state, today, activeWeeks = null }) {
+export function summaryOf({ posts, state, today, activeWeeks = null, restingSince = null }) {
+  // 休止中は「今日はあと n 件」を出さない。新しい週に入れかわらないので、
+  // 出さなかったぶんが「今日」に残りつづけ、同じ数で急かしつづけることになる。
+  if (restingSince) return '毎週の下書きづくりは休止中です';
   if (posts.length === 0) return '下書きがまだありません';
 
   const pool = todaysPool({ posts, today, activeWeeks });
@@ -84,10 +98,9 @@ export function nextScheduled({ posts, today, activeWeeks = null }) {
  * それが出る（日曜の生成直後がまさにこれで、翌週ぶんしか無い状態になる）。
  * ねぎらうべき場面と、単に予定が無い場面を分ける。
  */
-export function emptyMessageFor({ view, posts, state, today, activeWeeks = null }) {
-  if (posts.length === 0) {
-    return '投稿の下書きがまだありません。\n日曜の夜に翌週ぶんが自動で用意されます。';
-  }
+export function emptyMessageFor({ view, posts, state, today, activeWeeks = null, restingSince = null }) {
+  const coming = whatComesNext(restingSince, '日曜の夜に翌週ぶんが自動で用意されます。');
+  if (posts.length === 0) return `投稿の下書きがまだありません。\n${coming}`;
   if (view === 'done') return 'まだ投稿ずみのものはありません。';
   if (view === 'past') return '過去週のぶんはまだありません。';
 
@@ -95,7 +108,7 @@ export function emptyMessageFor({ view, posts, state, today, activeWeeks = null 
     const pool = todaysPool({ posts, today, activeWeeks });
     if (pool.length === 0) {
       const next = nextScheduled({ posts, today, activeWeeks });
-      if (!next) return '出す予定がありません。\n日曜の夜に翌週ぶんが自動で用意されます。';
+      if (!next) return `出す予定がありません。\n${coming}`;
       const days = daysBetween(today, next.date);
       const when = days === 1 ? 'あす' : `${formatMd(next.date)}（${weekdayLabelOf(next.date)}）`;
       return `今日ぶんの下書きはありません。\n次は${when}の${next.slotLabel}です。`;
@@ -103,6 +116,9 @@ export function emptyMessageFor({ view, posts, state, today, activeWeeks = null 
     return '今日出すぶんは終わりました。おつかれさまでした。';
   }
 
+  // 新しい週が来ていないと、今週ぶんは1件も無い。出し終わったわけではないので、ねぎらわない。
+  const week = selectPosts({ posts, state: {}, view: 'week', today, activeWeeks });
+  if (week.length === 0) return `今週ぶんの下書きはありません。\n${coming}`;
   return '今週ぶんはぜんぶ出し終わりました。おつかれさまでした。';
 }
 

@@ -53,6 +53,7 @@ import {
   tabOfView,
   unsentRatings,
   unsentRecords,
+  whatComesNext,
 } from './lib/select.js';
 import { STORAGE_KEY, applyPatch, pruneState, traceOf } from './lib/state.js';
 import { MAX_WEIGHTED_LENGTH, weightedLength } from './lib/x-length.js';
@@ -99,7 +100,7 @@ import {
 
 const DATA_URL = 'launcher.json';
 
-/** @type {{posts: any[], notes: any[], noteArticles?: any[], weekIds?: string[], slots?: any[], repoUrl?: string, noteEditorUrl?: string, galleries?: object}} */
+/** @type {{posts: any[], notes: any[], noteArticles?: any[], weekIds?: string[], restingSince?: string|null, slots?: any[], repoUrl?: string, noteEditorUrl?: string, galleries?: object}} */
 let data = { posts: [], notes: [] };
 let view = 'today';
 
@@ -282,6 +283,7 @@ function render() {
           state: loadState(),
           today: todayJst(),
           activeWeeks: activeWeekIds(data),
+          restingSince: data.restingSince,
         })
       )
     );
@@ -861,8 +863,8 @@ function renderSendBar(list) {
   text.className = 'sendbar__text';
   text.textContent =
     rated > 0
-      ? `まだ送っていない記録が ${pending.length} 件あります（反応 ${rated} 件${postedOnly > 0 ? ` / 出したぶん ${postedOnly} 件` : ''}）。送ると翌週の下書きに効きます。`
-      : `出したぶんの記録が ${pending.length} 件あります。評価を付けなくても、送ると出せた枠が翌週にいきます。`;
+      ? `まだ送っていない記録が ${pending.length} 件あります（反応 ${rated} 件${postedOnly > 0 ? ` / 出したぶん ${postedOnly} 件` : ''}）。送ると、次に週の下書きを作るときに効きます。`
+      : `出したぶんの記録が ${pending.length} 件あります。評価を付けなくても、送ると出せた枠が次の下書きに伝わります。`;
   bar.append(text);
 
   const row = document.createElement('div');
@@ -925,9 +927,8 @@ function sendFeedback(pending) {
 function renderNow(list) {
   const stock = data.stock ?? [];
   if (stock.length === 0) {
-    list.append(
-      emptyBox('予備の下書きがまだありません。\n日曜の夜に、その週の予定に出ていないアプリぶんが用意されます。')
-    );
+    const coming = whatComesNext(data.restingSince, '日曜の夜に、その週の予定に出ていないアプリぶんが用意されます。');
+    list.append(emptyBox(`予備の下書きがまだありません。\n${coming}`));
     return;
   }
 
@@ -1690,9 +1691,10 @@ function renderNotes(list) {
   const articles = data.noteArticles ?? [];
 
   if ((!data.notes || data.notes.length === 0) && articles.length === 0) {
+    const coming = whatComesNext(data.restingSince, '日曜の夜に週1本ぶんが自動で用意されます。');
     list.append(
       emptyBox(
-        'note の下書きがまだありません。\n日曜の夜に週1本ぶんが自動で用意されます。\n\n' +
+        `note の下書きがまだありません。\n${coming}\n\n` +
           'アプリのリポジトリの docs/note/ に記事を置いてあれば、それもここに出ます。'
       )
     );
@@ -1706,7 +1708,7 @@ function renderNotes(list) {
   if (articles.length > 0) {
     list.append(sectionLabel(`リポジトリに用意された記事（${articles.length}本）`));
     for (const entry of articles) list.append(articleCard(entry, state[articleStateId(entry)] || {}));
-    if (data.notes && data.notes.length > 0) list.append(sectionLabel('今週の下書き（自動生成）'));
+    if (data.notes && data.notes.length > 0) list.append(sectionLabel('週の下書き（自動生成）'));
   }
 
   for (const note of data.notes ?? []) {
@@ -2406,6 +2408,7 @@ function updateSummary() {
     state: loadState(),
     today: todayJst(),
     activeWeeks: activeWeekIds(data),
+    restingSince: data.restingSince,
   });
 
   // タブを開かないと分からないことを、バッジで外に出す。
@@ -2413,8 +2416,8 @@ function updateSummary() {
   // 「開かないと分からない」を減らさないと、集約したぶんだけ見落としが増える。
   const state = loadState();
 
-  // ① 出す … 今日ぶんの残り
-  const left = selectPosts({
+  // ① 出す … 今日ぶんの残り。休止中は出さない（summaryOf と同じ理由で、減らない数になる）
+  const left = data.restingSince ? 0 : selectPosts({
     posts: data.posts ?? [],
     state,
     view: 'today',
