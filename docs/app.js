@@ -2796,6 +2796,10 @@ async function boot() {
   // ⚠️ ［つくる］で作った投稿も keepIds に入れる。
   //    あちらは launcher.json に載らないので、入れないと60日で
   //    ［投稿した］や選んだ画像が消える（投稿そのものは残るので、いっそう分かりにくい）。
+  //
+  // ⚠️ 圏外で控えも無いと、Service Worker が空の一覧を返してくる（作成日時が無い）。
+  //    そのまま手入れすると「どれも画面に出ていない」ことになり、
+  //    残すはずの古い記録まで消える。一覧が本物のときだけにする。
   const mine = loadMine();
   const { state, removed } = pruneState(loadState(), {
     keepIds: (data.posts ?? [])
@@ -2807,7 +2811,7 @@ async function boot() {
       .concat(mine.posts.map((p) => p.id)),
     today: todayJst(),
   });
-  if (removed > 0) saveState(state);
+  if (removed > 0 && data.generatedAt) saveState(state);
 
   document.getElementById('stamp').textContent = `下書きの作成: ${data.generatedAtJst || '不明'}`;
 

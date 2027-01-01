@@ -300,9 +300,10 @@ try {
     error('CONFIG_UNREADABLE', e.message, 'docs/index.html');
 }
 
-/* ── 7. Service Worker が launcher.json をキャッシュしていないか ──
- * ここをキャッシュすると「新しい週の投稿がいつまでも出てこない」という、
- * 原因がとても分かりにくい症状になる。 */
+/* ── 7. Service Worker が launcher.json を先読みの一覧に入れていないか ──
+ * ここに入れると、控えを先に返すので「新しい週の投稿がいつまでも出てこない」という、
+ * 原因がとても分かりにくい症状になる。
+ * 圏外で見せる控えが効いているかは tests/docs-sw.test.mjs が見る。 */
 
 try {
     const sw = fs.readFileSync(paths.docs('sw.js'), 'utf8');
