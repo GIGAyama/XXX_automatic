@@ -5,7 +5,7 @@
  *   ② 初回訪問で勝手にリロードしないか（画面遷移が1回か）
  *   ③ 押すまで切り替わらないか（版を上げて3秒放置し waiting のままか）
  *   ④ 他アプリのキャッシュを巻き添えにしないか  ← 同一オリジン共有なのでここが要
- *   ⑤ 圏外で起動するか／offline.html が出るか
+ *   ⑤ 圏外で起動するか（一覧も出るか）／offline.html が出るか
  *
  * ④ は「同じオリジンに別アプリのキャッシュが残っているか」を見る。
  * gigayama.github.io は数十本が同一オリジンを共有しているため、
@@ -105,7 +105,8 @@ if (barShown) {
     const r = await navigator.serviceWorker.getRegistration();
     return { waiting: !!r.waiting, caches: await caches.keys() };
   });
-  const stale = afterClick.caches.filter((k) => k.startsWith('launcher-') && !k.includes('TESTBUMP'));
+  // launcher-data（圏外で見せる下書きの控え）は、版が変わってもわざと残している。
+  const stale = afterClick.caches.filter((k) => k.startsWith('launcher-') && k !== 'launcher-data' && !k.includes('TESTBUMP'));
   console.log(`   押したあと: waiting=${afterClick.waiting} / 画面遷移 ${navCount} 回 ${navCount >= 1 ? '（正常：読み直した）' : '❌ 読み直していない'}`);
   console.log(`   古いキャッシュ: ${stale.length ? '❌ ' + JSON.stringify(stale) : '消えた（正常）'}`);
   console.log(`   他アプリのキャッシュ: ${JSON.stringify(afterClick.caches.filter((k) => !k.startsWith('launcher-')))}`);
@@ -122,6 +123,10 @@ try {
 } catch { offlineOk = false; }
 const title = await page.title().catch(() => '(取得できず)');
 console.log(`⑤-a 圏外で起動: ${offlineOk ? `できた（title="${title}"）` : '❌ できない'}`);
+// 題だけで満足すると、一覧が空のまま「できた」になる（2027-01-01 まで実際にそうだった）。
+await page.waitForTimeout(1000);
+const stamp = await page.textContent('#stamp').catch(() => '');
+console.log(`   圏外の一覧: ${/\d{4}-\d{2}-\d{2}/.test(stamp) ? `前の下書きが出ている（${stamp}）` : '❌ 空になっている'}`);
 
 // 本体のキャッシュだけ消してから圏外にすると offline.html が出るか
 await ctx.setOffline(false);
