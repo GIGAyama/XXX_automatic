@@ -6,8 +6,12 @@
  * わざと危ない文章を入れて、ちゃんと落ちることを見る。
  */
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 import { test } from 'node:test';
-import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { lintPost } from '../scripts/lib/lint.mjs';
 import { composePost, countEmoji, plainLength, weightedLength } from '../scripts/lib/x-text.mjs';
 
@@ -145,6 +149,14 @@ test('勤務校が特定できる書き方は落ちる', () => {
     assert.ok(lintPost(post, guardrails, monetizationOff).some((p) => p.includes('勤務校')));
 });
 
+test('子どもの様子を見てきたように書くと落ちる（〜ていました・〜でいました）', () => {
+    for (const scene of ['子どもたちがよく使っていました。', '子どもたちが夢中で取り組んでいました。', '児童も楽しんでいました。']) {
+        const text = composePost({ body: `${scene}画面の中でブロックを動かせるようにしました。`, url: 'https://gigayama.github.io/KEISAN-BLOCK/', hashtags: ['算数'] });
+        const problems = lintPost(goodPost({ text }), guardrails, monetizationOff);
+        assert.ok(problems.some((p) => p.includes('子どもの様子を見たこととして書いている')), scene);
+    }
+});
+
 /* ── 収益化スイッチ ── */
 
 test('enabled が false のあいだ、収益化の表現は落ちる', () => {
@@ -161,6 +173,39 @@ test('enabled が true なら収益化の表現は通る', () => {
     });
     const problems = lintPost(post, guardrails, monetizationOn);
     assert.ok(!problems.some((p) => p.includes('収益化の表現')), '切り替えが効いていない');
+});
+
+/* ── 外で書いた下書き（--file）── */
+
+test('--file は data/queue/ の外の下書きを、生成したものと同じ基準で検査する', (t) => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'lint-file-'));
+    t.after(() => rmSync(dir, { recursive: true, force: true }));
+    const script = fileURLToPath(new URL('../scripts/lint-drafts.mjs', import.meta.url));
+    const run = (posts) => {
+        const file = path.join(dir, 'drafts.json');
+        writeFileSync(file, JSON.stringify({ posts }));
+        const { status, stdout, stderr } = spawnSync(process.execPath, [script, '--file', file], { encoding: 'utf8' });
+        return { status, out: stdout + stderr };
+    };
+    const good = {
+        body: 'くり上がりの説明で、ブロックを配る2分がもったいないと感じていました。画面の中で動かせるようにして、その2分を説明にまわせる形にしました。',
+        url: 'https://gigayama.github.io/KEISAN-BLOCK/',
+        hashtags: ['小学校', '算数'],
+    };
+
+    const passed = run([good]);
+    assert.equal(passed.status, 0, passed.out);
+    assert.match(passed.out, /✓ 1 /);
+
+    // 1件でも落ちたら、どれが・なぜかを出して失敗で終わる（id が無ければ上からの番号）
+    const mixed = run([good, { ...good, body: `${good.body}\nhttps://gigayama.github.io/KEISAN-BLOCK/` }]);
+    assert.equal(mixed.status, 1);
+    assert.match(mixed.out, /✓ 1 [\s\S]*✖ 2 [\s\S]*本文に URL が入っています/);
+
+    // 何も検査していないのに「合格」と言わない
+    assert.equal(run([]).status, 1);
+    // 本文を text に書いてしまった場合も、読めた気にならない
+    assert.match(run([{ text: good.body, url: good.url }]).out, /✖ 1 [\s\S]*本文が空です/);
 });
 
 /* ── 数え方の細部 ── */

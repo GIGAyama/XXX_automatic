@@ -106,7 +106,7 @@ export function renderIssueTitle(payload, { part = 1, parts = 1 } = {}) {
  * 中身が見えないものを送らせるべきではない。
  */
 export function renderIssueBody(payload, { themeLabels = {}, slotLabels = {} } = {}) {
-  const lines = ['反応の記録です。送信ボタンを押すと、次の週次生成に反映されます。', ''];
+  const lines = ['反応の記録です。送信ボタンを押すと、次の下書きに反映されます。', ''];
 
   for (const e of payload.entries) {
     const slotId = e.slot || slotIdOf(e.id);

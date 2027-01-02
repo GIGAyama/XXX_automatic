@@ -43,6 +43,11 @@ GitHub Pages で公開している学習アプリを題材に、**X と note の
 ⓪〜⑥は GitHub Actions が日曜の夜と、投稿の枠ごと（朝・夜）に自動で回します。
 人がやるのは ⑦ と ⑧ だけです。
 
+> **いまは休止中です（2027-01-02 から）。** アプリの紹介だけを作って手で出す、いまの形を作り直すまで、
+> ⓪〜⑥が自動で回るのを止めています。発信をやめるのではありません。
+> ［つくる］と返信の下書き、ランチャーの画面は、これまでどおり使えます。
+> 手で1回だけ動かす方法と、再開のしかたは [MANUAL.md](MANUAL.md) の §3 にあります。
+
 週次が失敗したときは、その旨の Issue が立ちます。
 下書きが尽きた日には、［出す］→［予備］に作り置きしてあるものから2件を提案します。
 **気づかないうちに発信が止まることが無いようにしてあります。**
@@ -298,6 +303,7 @@ npm run generate -- --dry-run            # ④ 生成（保存せず画面に出
 npm run note:repo -- --dry-run           # ①'' 用意された記事を見にいく（保存しない）
 npm run note:repo -- --repo KANJI_Town   # 1件だけ取り込む
 npm run lint:drafts                      # 検査
+npm run lint:drafts -- --file my.json    # 自分で書いた下書きを、同じ基準で検査する（形は scripts/lint-drafts.mjs）
 npm run build                            # ⑤ ランチャー用データ＋アプリ一覧＋SWの版
 npm run serve                            # http://localhost:8000 で確認
 npm run check                            # 品質ゲート

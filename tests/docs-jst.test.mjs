@@ -43,10 +43,11 @@ test('jstStamp が生成側と一致する', () => {
     }
 });
 
-test('addDays / weekdayLabelOf が生成側と一致する', () => {
+test('addDays / weekdayLabelOf / isoWeekId が生成側と一致する', () => {
     let date = '2026-01-01';
     for (let i = 0; i < 400; i += 1) {
         assert.equal(client.weekdayLabelOf(date), server.weekdayLabelOf(date), date);
+        assert.equal(client.isoWeekId(date), server.isoWeekId(date), date);
         const a = client.addDays(date, 1);
         const b = server.addDays(date, 1);
         assert.equal(a, b, date);

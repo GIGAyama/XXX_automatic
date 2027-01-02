@@ -175,6 +175,9 @@ function main() {
         // ここに入っている週が「今週ぶん」。入っていない週はランチャーが過去扱いにする。
         weekIds: activeWeekIds,
         pastWeekIds,
+        // 毎週の下書きづくりを休んでいるなら、休みはじめた日（config/slots.json）。
+        // 画面はこれを見て、「日曜の夜に用意されます」の代わりに休止中と出す。
+        restingSince: slots.restingSince ?? null,
         launcherUrl: accounts.launcherUrl,
         noteEditorUrl: accounts.noteEditorUrl,
         xHandle: accounts.xHandle,

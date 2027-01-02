@@ -54,7 +54,8 @@ async function main() {
     if (todays.length === 0) {
         // ここで黙って終わらない。下書きが尽きた日にこそ、出すものがあることを知らせたい。
         // 予備の引き出し（週次で作り置きしてある）から提案する。
-        await notifyEmptyDay({ date, weekId, slotId, slotLabel, accounts, args, hasQueue: Boolean(queue) });
+        const { restingSince } = slotConfig;
+        await notifyEmptyDay({ date, weekId, slotId, slotLabel, accounts, args, hasQueue: Boolean(queue), restingSince });
         return;
     }
 
@@ -191,18 +192,24 @@ async function closeOldNotices(accounts, today) {
  *
  * 予定が無いだけの日は静かにしておく。困るのは「あるはずのものが無い」ときなので、
  * その場合だけ知らせて、予備の引き出しから2件を提案する。
+ * 週次そのものを休んでいるあいだ（restingSince）も、無いのがふつうなので静かにしておく。
  *
  * ⚠️ 同じ知らせを重ねない。
  *    週次が落ちたままだと、この知らせは枠のぶんだけ毎日立つ（1日2件）。
  *    直すまで増えつづけるので、いちばん見てほしい知らせが自分で自分を埋めることになる。
  *    開いているあいだは立てず、直したら本人が閉じる（「週次の失敗」と同じ扱い）。
  */
-async function notifyEmptyDay({ date, weekId, slotId, slotLabel, accounts, args, hasQueue }) {
+async function notifyEmptyDay({ date, weekId, slotId, slotLabel, accounts, args, hasQueue, restingSince }) {
     const stock = (readJson(paths.data('stock.json'), { posts: [] }).posts ?? []).slice(0, STOCK_SUGGESTIONS);
 
     if (hasQueue) {
         // 今週ぶんはあるが、この日（この枠）には割り当てが無い。設定どおりなので静かにしておく。
         info(`${date}${slotLabel ? `（${slotLabel}）` : ''} に割り当てられた投稿はありません。`);
+        return;
+    }
+
+    if (restingSince) {
+        info(`${weekId} の下書きはありません。毎週の下書きづくりは休止中です（${restingSince} から）。`);
         return;
     }
 
@@ -319,9 +326,9 @@ function buildBody({ date, todays, note, accounts }) {
         '伸びたものに［反応よかった］、手応えがなかったものに［いまいち］を付けてください。',
         '',
         'そのあと **［反応をまとめて送る］** を押すと、記録を載せた Issue の作成画面が開きます。',
-        '緑の［Create］を押せば送信完了です。日曜の週次が読み取って、翌週の下書きに反映します。',
+        '緑の［Create］を押せば送信完了です。次に週次が動いたときに読み取って、下書きに反映します。',
         '',
-        '<sub>この Issue は、あすの知らせが立つときに自動で閉じます。</sub>',
+        '<sub>日付が変わって次の知らせが立つと、この Issue は自動で閉じます。</sub>',
         '',
         STAMP(date)
     );

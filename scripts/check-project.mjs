@@ -29,6 +29,7 @@ import { lintArticle } from './lib/note-lint.mjs';
 import { inspectCard, readHeader } from './lib/png.mjs';
 import { CARD_SIZE } from './lib/card-template.mjs';
 import { gigaIssuesOf, standardConfigOf } from './lib/giga-part1.mjs';
+import { scheduleIssuesOf } from './lib/schedule.mjs';
 
 /* ── 検査そのものを確かめる（--self-test）───────────────
  *
@@ -38,7 +39,7 @@ import { gigaIssuesOf, standardConfigOf } from './lib/giga-part1.mjs';
 
 if (process.argv.includes('--self-test')) {
     const { selfTest } = await import('./lib/self-test.mjs');
-    process.exit(selfTest(ROOT, (root) => gigaIssuesOf(root)) ? 0 : 1);
+    process.exit(selfTest(ROOT, (root) => [...gigaIssuesOf(root), ...scheduleIssuesOf(root)]) ? 0 : 1);
 }
 
 const issues = [];
@@ -1012,44 +1013,26 @@ try {
  * README が「発信を続けるための要」と呼んでいる通知が、枠の半分に効いていない状態である。
  *
  * 枠を足したのに通知を足し忘れる、というのがいちばんありそうな壊れ方なので、
- * daily-notify.yml の対応表と slots.json を突き合わせる。 */
+ * daily-notify.yml の対応表と slots.json を突き合わせる（scripts/lib/schedule.mjs）。
+ * 自動の予定を休んでいるあいだは、反対に cron が残っていないことを見る。 */
 
 try {
-    const slots = readJson(paths.config('slots.json')).slots ?? [];
+    issues.push(...scheduleIssuesOf(ROOT));
+
+    // 画面は launcher.json しか読まない。config だけを直しても、画面の言うことは変わらない。
+    const { restingSince = null } = readJson(paths.config('slots.json'));
+    if (launcher && (launcher.restingSince ?? null) !== restingSince) {
+        warn(
+            'RESTING_OUT_OF_SYNC',
+            '休止中かどうかが config/slots.json と食いちがっています。画面に反映するには、' +
+                '週次を1回手で動かすか、`npm run build:index` を実行してください',
+            'docs/launcher.json'
+        );
+    }
+
     const yaml = readText(path.join(ROOT, '.github', 'workflows', 'daily-notify.yml'), null);
 
-    if (yaml !== null && slots.length > 0) {
-        // case 文の「'<cron>') slot=<id> ;;」から対応表を読む
-        const mapped = new Set([...yaml.matchAll(/\)\s*slot=([a-z0-9_-]+)\s*;;/gi)].map((m) => m[1]));
-        const crons = (yaml.match(/^\s*-\s*cron:/gm) ?? []).length;
-
-        for (const slot of slots) {
-            if (!mapped.has(slot.id)) {
-                warn(
-                    'SLOT_NOT_NOTIFIED',
-                    `config/slots.json の枠「${slot.label}（${slot.id}）」に対応する通知がありません。` +
-                        'この枠は誰にも知らされないので、出し忘れます',
-                    '.github/workflows/daily-notify.yml'
-                );
-            }
-        }
-        for (const id of mapped) {
-            if (!slots.some((s) => s.id === id)) {
-                warn(
-                    'SLOT_NOT_DEFINED',
-                    `通知が枠「${id}」を指していますが、config/slots.json にありません。この通知は必ず空振りします`,
-                    '.github/workflows/daily-notify.yml'
-                );
-            }
-        }
-        if (crons < slots.length) {
-            warn(
-                'SLOT_NOT_NOTIFIED',
-                `枠が ${slots.length} 個あるのに cron が ${crons} 本しかありません`,
-                '.github/workflows/daily-notify.yml'
-            );
-        }
-
+    if (yaml !== null) {
         // 通知ワークフローは sparse-checkout で docs/ を取ってこない（29MB あるため）。
         // あとから docs/ を読むようになると、手元では動くのに CI でだけ落ちる。
         // しかも「ファイルが見つかりません」としか出ないので、

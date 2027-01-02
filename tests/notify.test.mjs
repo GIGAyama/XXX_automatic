@@ -9,6 +9,10 @@
  *    機械が Issue を閉じる処理なので、判定がゆるいと人の立てた Issue まで消える。
  */
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import test from 'node:test';
 
 import { shouldClose } from '../scripts/notify-daily.mjs';
@@ -51,6 +55,42 @@ test('年をまたいでも正しく比べる', () => {
     // そこから読み取る形にすると、ここが必ず壊れる。
     assert.equal(shouldClose(STAMP('2026-12-31'), '2027-01-01'), true);
     assert.equal(shouldClose(STAMP('2027-01-01'), '2026-12-31'), false);
+});
+
+/* ── 休止中は、下書きが無いことを故障として知らせない ─────────────────
+ *
+ * 休んでいても、通知は手で動かせる。今週ぶんが無いのがふつうなのに
+ * 「週次が失敗した可能性があります」という Issue が立つと、止めた意味が無くなる。
+ *
+ * 通知のワークフローが取ってくるもの（sparse-checkout）だけを写した木で走らせる。
+ * docs/ や .github/ を見て判断する形に変えると、手元では通るのに CI でだけ落ちるため。
+ */
+test('今週ぶんが無いとき、動かしているなら知らせ、休止中なら知らせない', (t) => {
+    const root = path.resolve(import.meta.dirname, '..');
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'notify-'));
+    t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+    for (const name of ['scripts', 'config', 'package.json']) {
+        fs.cpSync(path.join(root, name), path.join(dir, name), { recursive: true });
+    }
+
+    const slotsFile = path.join(dir, 'config/slots.json');
+    const slots = JSON.parse(fs.readFileSync(slotsFile, 'utf8'));
+    const run = (restingSince, ...more) => {
+        fs.writeFileSync(slotsFile, JSON.stringify({ ...slots, restingSince }));
+        return execFileSync(process.execPath, ['scripts/notify-daily.mjs', '--dry-run', ...more], { cwd: dir, encoding: 'utf8' });
+    };
+
+    assert.match(run(null), /今週ぶんの下書きがありません/);
+    const resting = run('2027-01-02');
+    assert.match(resting, /休止中です（2027-01-02 から）/);
+    assert.doesNotMatch(resting, /タイトル|失敗/);
+
+    // 下書きがある日に手で動かしたとき。立たないかもしれない「あすの知らせ」を約束しない
+    fs.mkdirSync(path.join(dir, 'data/queue'), { recursive: true });
+    fs.writeFileSync(path.join(dir, 'data/queue/2026-W33.json'), JSON.stringify({ posts: [{ date: '2026-08-10', text: '本文' }] }));
+    const notice = run('2026-08-01', '--date', '2026-08-10');
+    assert.match(notice, /次の知らせが立つと、この Issue は自動で閉じます/);
+    assert.doesNotMatch(notice, /あすの知らせ/);
 });
 
 /* ── テストが、本物の通知を走らせない ─────────────────────────────

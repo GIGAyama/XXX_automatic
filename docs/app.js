@@ -53,6 +53,7 @@ import {
   tabOfView,
   unsentRatings,
   unsentRecords,
+  whatComesNext,
 } from './lib/select.js';
 import { STORAGE_KEY, applyPatch, pruneState, traceOf } from './lib/state.js';
 import { MAX_WEIGHTED_LENGTH, weightedLength } from './lib/x-length.js';
@@ -99,7 +100,7 @@ import {
 
 const DATA_URL = 'launcher.json';
 
-/** @type {{posts: any[], notes: any[], noteArticles?: any[], weekIds?: string[], slots?: any[], repoUrl?: string, noteEditorUrl?: string, galleries?: object}} */
+/** @type {{posts: any[], notes: any[], noteArticles?: any[], weekIds?: string[], restingSince?: string|null, slots?: any[], repoUrl?: string, noteEditorUrl?: string, galleries?: object}} */
 let data = { posts: [], notes: [] };
 let view = 'today';
 
@@ -120,6 +121,10 @@ const overLimitWarned = new Set();
 /** 共有ボタンの文言。画像を選びなおしたときに書きかえるので、2か所に散らさない。 */
 const SHARE_LABEL = '𝕏 に共有';
 const SHARE_LABEL_WITH_MEDIA = '𝕏 に共有（画像つき）';
+
+/** 一覧を読めなかったときの文言。電波のせいか、配信のせいかは、ここでは分からない。 */
+const UNREADABLE = '下書きを読み込めませんでした';
+const READ_AGAIN = '電波のあるところで、しばらくしてからもう一度ひらいてください。';
 
 /* ────────────────────────────────────────────
  *  保存（この端末のなかだけ）
@@ -214,7 +219,7 @@ function visiblePosts() {
     state: loadState(),
     view,
     today: todayJst(),
-    activeWeeks: activeWeekIds(data),
+    activeWeeks: activeWeekIds(data, todayJst()),
   });
 }
 
@@ -275,13 +280,14 @@ function render() {
 
   if (posts.length === 0) {
     list.append(
-      emptyBox(
+      emptyList(
         emptyMessageFor({
           view,
           posts: poolFor(view),
           state: loadState(),
           today: todayJst(),
-          activeWeeks: activeWeekIds(data),
+          activeWeeks: activeWeekIds(data, todayJst()),
+          restingSince: data.restingSince,
         })
       )
     );
@@ -450,6 +456,16 @@ function emptyBox(text) {
   div.className = 'empty';
   div.textContent = text;
   return div;
+}
+
+/**
+ * 一覧が空のときの箱。
+ *
+ * 圏外で控えも無いと、Service Worker が空の一覧を返してくる（作成日時が無い）。
+ * 無いのか、読めていないのかは分からないので、「まだありません」とも「用意されます」とも言わない。
+ */
+function emptyList(text) {
+  return emptyBox(data.generatedAt ? text : `${UNREADABLE}。\n${READ_AGAIN}`);
 }
 
 /**
@@ -861,8 +877,8 @@ function renderSendBar(list) {
   text.className = 'sendbar__text';
   text.textContent =
     rated > 0
-      ? `まだ送っていない記録が ${pending.length} 件あります（反応 ${rated} 件${postedOnly > 0 ? ` / 出したぶん ${postedOnly} 件` : ''}）。送ると翌週の下書きに効きます。`
-      : `出したぶんの記録が ${pending.length} 件あります。評価を付けなくても、送ると出せた枠が翌週にいきます。`;
+      ? `まだ送っていない記録が ${pending.length} 件あります（反応 ${rated} 件${postedOnly > 0 ? ` / 出したぶん ${postedOnly} 件` : ''}）。送ると、次に週の下書きを作るときに効きます。`
+      : `出したぶんの記録が ${pending.length} 件あります。評価を付けなくても、送ると出せた枠が次の下書きに伝わります。`;
   bar.append(text);
 
   const row = document.createElement('div');
@@ -925,9 +941,8 @@ function sendFeedback(pending) {
 function renderNow(list) {
   const stock = data.stock ?? [];
   if (stock.length === 0) {
-    list.append(
-      emptyBox('予備の下書きがまだありません。\n日曜の夜に、その週の予定に出ていないアプリぶんが用意されます。')
-    );
+    const coming = whatComesNext(data.restingSince, '日曜の夜に、その週の予定に出ていないアプリぶんが用意されます。');
+    list.append(emptyList(`予備の下書きがまだありません。\n${coming}`));
     return;
   }
 
@@ -1119,8 +1134,7 @@ function orderForm() {
   if (apps.length === 0) {
     const help = document.createElement('p');
     help.className = 'steps__guide';
-    help.textContent =
-      'アプリの一覧をまだ読み込めていません。週次の生成が一度も動いていないか、古い版が端末に残っています。';
+    help.textContent = `アプリの一覧を読み込めていません。${READ_AGAIN}`;
     box.append(help);
     return box;
   }
@@ -1690,9 +1704,10 @@ function renderNotes(list) {
   const articles = data.noteArticles ?? [];
 
   if ((!data.notes || data.notes.length === 0) && articles.length === 0) {
+    const coming = whatComesNext(data.restingSince, '日曜の夜に週1本ぶんが自動で用意されます。');
     list.append(
-      emptyBox(
-        'note の下書きがまだありません。\n日曜の夜に週1本ぶんが自動で用意されます。\n\n' +
+      emptyList(
+        `note の下書きがまだありません。\n${coming}\n\n` +
           'アプリのリポジトリの docs/note/ に記事を置いてあれば、それもここに出ます。'
       )
     );
@@ -1706,7 +1721,7 @@ function renderNotes(list) {
   if (articles.length > 0) {
     list.append(sectionLabel(`リポジトリに用意された記事（${articles.length}本）`));
     for (const entry of articles) list.append(articleCard(entry, state[articleStateId(entry)] || {}));
-    if (data.notes && data.notes.length > 0) list.append(sectionLabel('今週の下書き（自動生成）'));
+    if (data.notes && data.notes.length > 0) list.append(sectionLabel('週の下書き（自動生成）'));
   }
 
   for (const note of data.notes ?? []) {
@@ -2401,11 +2416,12 @@ function toast(message) {
 }
 
 function updateSummary() {
-  document.getElementById('summary').textContent = summaryOf({
+  document.getElementById('summary').textContent = !data.generatedAt ? UNREADABLE : summaryOf({
     posts: data.posts ?? [],
     state: loadState(),
     today: todayJst(),
-    activeWeeks: activeWeekIds(data),
+    activeWeeks: activeWeekIds(data, todayJst()),
+    restingSince: data.restingSince,
   });
 
   // タブを開かないと分からないことを、バッジで外に出す。
@@ -2414,13 +2430,7 @@ function updateSummary() {
   const state = loadState();
 
   // ① 出す … 今日ぶんの残り
-  const left = selectPosts({
-    posts: data.posts ?? [],
-    state,
-    view: 'today',
-    today: todayJst(),
-    activeWeeks: activeWeekIds(data),
-  }).length;
+  const left = countFor('today');
   setTabBadge('post', left, `出す（今日はあと ${left} 件）`, '出す');
 
   // ② 記録 … まだ送っていない記録
@@ -2530,12 +2540,14 @@ function segmentBar() {
 /** その切りかえに何件あるか。数が見えていないと、押してみるまで空かどうか分からない。 */
 function countFor(name) {
   if (name === 'now') return (data.stock ?? []).length;
+  // 休止中は、今日と今週の残りを数えない（summaryOf と同じ理由）
+  if (data.restingSince && (name === 'today' || name === 'week')) return 0;
   return selectPosts({
     posts: poolFor(name),
     state: loadState(),
     view: name,
     today: todayJst(),
-    activeWeeks: activeWeekIds(data),
+    activeWeeks: activeWeekIds(data, todayJst()),
   }).length;
 }
 
@@ -2613,7 +2625,7 @@ function showInstallHowTo() {
 
   const title = document.createElement('p');
   title.className = 'howto__title';
-  title.textContent = 'ホーム画面に置くと、通知から1タップで開けます';
+  title.textContent = 'ホーム画面に置くと、1タップで開けます';
   box.append(title);
 
   const list = document.createElement('ol');
@@ -2780,13 +2792,8 @@ async function boot() {
     if (!res.ok) throw new Error(`launcher.json を読めません（${res.status}）`);
     data = await res.json();
   } catch (error) {
-    document.getElementById('summary').textContent = '下書きを読み込めませんでした';
-    document.getElementById('list').append(
-      emptyBox(
-        `下書きの読み込みに失敗しました。\n${error.message}\n\n` +
-          'GitHub Actions の weekly ワークフローがまだ動いていない可能性があります。'
-      )
-    );
+    document.getElementById('summary').textContent = UNREADABLE;
+    document.getElementById('list').append(emptyBox(`下書きの読み込みに失敗しました。\n${error.message}\n\n${READ_AGAIN}`));
     return;
   }
 

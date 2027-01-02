@@ -73,6 +73,13 @@ export function daysBetween(a, b) {
   return Math.round((Date.UTC(by, bm - 1, bd) - Date.UTC(ay, am - 1, ad)) / 86_400_000);
 }
 
+/** ISO 8601 の週番号（'YYYY-Www'）。その週の木曜が入る年の、何番めの週か。 */
+export function isoWeekId(dateString) {
+  const thursday = addDays(dateString, 3 - ((weekdayOf(dateString) + 6) % 7));
+  const year = thursday.slice(0, 4);
+  return `${year}-W${pad(Math.floor(daysBetween(`${year}-01-01`, thursday) / 7) + 1)}`;
+}
+
 /** '2026-08-10' → '8/10'。画面に出す短い形。 */
 export function formatMd(dateString) {
   const [, month, day] = splitDateString(dateString);
