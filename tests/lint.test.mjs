@@ -149,6 +149,14 @@ test('勤務校が特定できる書き方は落ちる', () => {
     assert.ok(lintPost(post, guardrails, monetizationOff).some((p) => p.includes('勤務校')));
 });
 
+test('子どもの様子を見てきたように書くと落ちる（〜ていました・〜でいました）', () => {
+    for (const scene of ['子どもたちがよく使っていました。', '子どもたちが夢中で取り組んでいました。', '児童も楽しんでいました。']) {
+        const text = composePost({ body: `${scene}画面の中でブロックを動かせるようにしました。`, url: 'https://gigayama.github.io/KEISAN-BLOCK/', hashtags: ['算数'] });
+        const problems = lintPost(goodPost({ text }), guardrails, monetizationOff);
+        assert.ok(problems.some((p) => p.includes('子どもの様子を見たこととして書いている')), scene);
+    }
+});
+
 /* ── 収益化スイッチ ── */
 
 test('enabled が false のあいだ、収益化の表現は落ちる', () => {
