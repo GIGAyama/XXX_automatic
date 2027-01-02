@@ -11,6 +11,7 @@ import test from 'node:test';
 import {
     TABS,
     VIEWS,
+    activeWeekIds,
     emptyMessageFor,
     firstViewOf,
     matchApps,
@@ -116,11 +117,20 @@ test('休止中は「日曜の夜に用意されます」と約束しない', ()
 });
 
 test('休止中のひとことは、出さなかったぶんの数で急かさない', () => {
-    // 新しい週に入れかわらないので、数えると「今日はあと 2 件」のまま二度と減らない。
+    // 出すと決めていないので、残りの数は急かすだけになる。
     const posts = [post('a', '2026-08-09'), post('b', '2026-08-10')];
     const at = { posts, state: {}, today: '2026-12-01', activeWeeks: active };
     assert.equal(summaryOf({ ...at, restingSince: '2026-08-11' }), '毎週の下書きづくりは休止中です');
     assert.match(summaryOf({ ...at, restingSince: null }), /あと 2 件/);
+});
+
+test('休止中は、いまの週と、これからの週だけを「今週ぶん」とみなす', () => {
+    const data = { weekIds: ['2026-W53', '2027-W01'], restingSince: '2027-01-02' };
+    const at = (today, more) => [...activeWeekIds({ ...data, ...more }, today)];
+    assert.deepEqual(at('2027-01-03'), ['2026-W53', '2027-W01']); // 手で作った来週ぶんも出す
+    assert.deepEqual(at('2027-01-04'), ['2027-W01']);
+    assert.deepEqual(at('2027-02-15'), ['2027-W07']); // 空にしない。空は「ぜんぶ今週ぶん」になる
+    assert.deepEqual(at('2027-02-15', { restingSince: null }), data.weekIds);
 });
 
 test('あすが次の予定なら「あす」と書く', () => {

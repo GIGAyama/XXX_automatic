@@ -5,6 +5,8 @@
  *     … 枠のぶんだけ通知の cron があること。週次にも cron があること。
  *   休んでいるとき（restingSince に日付）
  *     … cron が1本も無いこと。
+ *   どちらのときも
+ *     … 手で動かす入口があること。予定の行の字下げがずれていないこと。
  *
  * ⚠️ 「cron が無い」だけを見て、休止中とみなしてはいけない。
  *    うっかり消したのと区別がつかず、画面は「日曜の夜に用意されます」と言いつづける。
@@ -20,9 +22,19 @@ const SLOTS = 'config/slots.json';
 const WEEKLY = '.github/workflows/weekly.yml';
 const DAILY = '.github/workflows/daily-notify.yml';
 
-/** 動いている cron の本数。「# - cron:」のように止めてある行は数えない。 */
-function cronCountOf(yaml) {
-    return (yaml.match(/^\s*-\s*cron:/gm) ?? []).length;
+/** 決まった形の予定。字下げ2つの「schedule:」の、すぐ下に並ぶ字下げ4つの「- cron:」。 */
+const SCHEDULE = /^ {2}schedule:.*\n((?: {4}- cron: .*\n)+)/m;
+
+/**
+ * 効いている cron の本数と、予定の行がその形からずれていないか。「#」で止めてある行は見ない。
+ *
+ * ⚠️ 「- cron:」という字面だけを数えないこと。戻すときに空白が1つ残っただけで、本数は合うのに
+ *    GitHub はファイルごと読めなくなる。自動だけでなく、手で動かす入口まで無くなる。
+ */
+function scheduleOf(yaml) {
+    const live = yaml.replaceAll('\r', '').replace(/^ *(?:#.*)?\n/gm, '');
+    const crons = SCHEDULE.exec(live)?.[1].match(/\n/g).length ?? 0;
+    return { crons, broken: /^\s*(?:schedule:|-\s*cron:)/m.test(live.replace(SCHEDULE, '')) };
 }
 
 /** @returns {{severity:string, code:string, message:string, file:string}[]} */
@@ -60,31 +72,36 @@ export function scheduleIssuesOf(root) {
         }
     }
 
-    if (restingSince) {
-        for (const [file, yaml] of [[WEEKLY, weekly], [DAILY, daily]]) {
-            const crons = cronCountOf(yaml);
-            if (crons === 0) continue;
+    for (const [file, yaml] of [[WEEKLY, weekly], [DAILY, daily]]) {
+        if (!/^ {2}workflow_dispatch:/m.test(yaml)) {
+            error('NO_MANUAL_START', '手で動かす入口（workflow_dispatch）がありません。休止中は、これが動かす唯一の方法です', file);
+        }
+
+        const { crons, broken } = scheduleOf(yaml);
+        if (broken) {
+            error(
+                'SCHEDULE_BROKEN',
+                '予定の行が、決まった形（空白2つの「schedule:」の下に、空白4つの「- cron: …」）になっていません。' +
+                    'GitHub がこのファイルを読めず、手でも動かせなくなるおそれがあります',
+                file
+            );
+        } else if (restingSince && crons > 0) {
             error(
                 'SCHEDULE_MISMATCH',
                 `休止中（config/slots.json の restingSince: ${restingSince}）なのに、cron が ${crons} 本動いています。` +
                     '再開したのなら restingSince を null にしてください。そのままだと、画面が「休止中」と言いつづけます',
                 file
             );
+        } else if (!restingSince && crons === 0) {
+            error(
+                'SCHEDULE_MISMATCH',
+                '動かしているはず（config/slots.json の restingSince が null）なのに、cron がありません。自動では動きません。' +
+                    '再開の途中なら、ここの schedule も戻してください。休むのなら、restingSince に休みはじめた日を書いてください',
+                file
+            );
+        } else if (!restingSince && file === DAILY && crons < slots.length) {
+            warn('SLOT_NOT_NOTIFIED', `枠が ${slots.length} 個あるのに cron が ${crons} 本しかありません`, file);
         }
-        return issues;
-    }
-
-    if (cronCountOf(weekly) === 0) {
-        error(
-            'SCHEDULE_MISMATCH',
-            '週次に cron がありません。画面は「日曜の夜に用意されます」と言いつづけます。' +
-                '休むのなら、config/slots.json の restingSince に休みはじめた日を書いてください',
-            WEEKLY
-        );
-    }
-    const crons = cronCountOf(daily);
-    if (crons < slots.length) {
-        warn('SLOT_NOT_NOTIFIED', `枠が ${slots.length} 個あるのに cron が ${crons} 本しかありません`, DAILY);
     }
     return issues;
 }

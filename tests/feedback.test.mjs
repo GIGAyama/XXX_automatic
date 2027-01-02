@@ -52,6 +52,8 @@ test('本文に埋めたものが、そのまま読み返せる', () => {
 test('本文には人が読める要約も入る（中身が見えないものを送らせない）', () => {
     const body = renderIssueBody(payloadOf([entry(0)]), { themeLabels: { intro: 'アプリ紹介' }, slotLabels: { morning: '朝' } });
     assert.match(body, /8\/10 朝 KANJI_Town（アプリ紹介）… よかった/);
+    // 休止中は、次の日曜に動くとは限らない。「週次に」とは言わない
+    assert.match(body, /次の下書きに反映されます/);
 });
 
 test('タイトルに週と件数が入る', () => {

@@ -10,11 +10,20 @@
  * ブラウザを立てずにそのまま import して検証できるようにするためである。
  */
 
-import { addDays, daysBetween, formatMd, weekdayLabelOf } from './jst-client.js';
+import { addDays, daysBetween, formatMd, isoWeekId, weekdayLabelOf } from './jst-client.js';
 
-/** 「今週ぶん」として扱う週。ここに無い週は過去（アーカイブ）扱いにする。 */
-export function activeWeekIds(data) {
-  return new Set(data.weekIds ?? []);
+/**
+ * 「今週ぶん」として扱う週。ここに無い週は過去（アーカイブ）扱いにする。
+ *
+ * 休止中は launcher.json が作りなおされず、weekIds が古いままになる。そのまま使うと、
+ * 終わった週の下書きが何か月たっても「今日」に出つづけるので、ここで外す。
+ * いまの週は必ず入れる。空の Set は「ぜんぶ今週ぶん」の意味になるためである。
+ */
+export function activeWeekIds(data, today) {
+  const ids = data.weekIds ?? [];
+  if (!data.restingSince) return new Set(ids);
+  const now = isoWeekId(today);
+  return new Set([now, ...ids.filter((id) => id > now)]);
 }
 
 function isDone(state, id) {
@@ -68,8 +77,7 @@ export function whatComesNext(restingSince, whenRunning) {
 
 /** ヘッダーのひとこと。一覧と同じ定義から数える。 */
 export function summaryOf({ posts, state, today, activeWeeks = null, restingSince = null }) {
-  // 休止中は「今日はあと n 件」を出さない。新しい週に入れかわらないので、
-  // 出さなかったぶんが「今日」に残りつづけ、同じ数で急かしつづけることになる。
+  // 休止中は「今日はあと n 件」を出さない。出すと決めていないものの数で、急かすことになる。
   if (restingSince) return '毎週の下書きづくりは休止中です';
   if (posts.length === 0) return '下書きがまだありません';
 

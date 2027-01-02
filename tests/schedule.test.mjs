@@ -15,11 +15,11 @@ import { scheduleIssuesOf } from '../scripts/lib/schedule.mjs';
 const ROOT = path.resolve(import.meta.dirname, '..');
 
 /** 渡した予定だけを持つ、小さな木を作って検査する。 */
-function check(t, { restingSince = null, weekly = [], daily = [], slots = ['morning', 'evening'] }) {
+function check(t, { restingSince = null, weekly = [], daily = [], slots = ['morning', 'evening'], manual = '  workflow_dispatch:' }) {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'schedule-'));
     t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
 
-    const on = (lines) => ['on:', ...lines, '  workflow_dispatch:', ''].join('\n');
+    const on = (lines) => ['on:', ...lines, manual, ''].join('\n');
     const table = "            '30 21 * * *') slot=morning ;;\n            '0 11 * * *')  slot=evening ;;\n";
 
     fs.mkdirSync(path.join(dir, 'config'));
@@ -48,9 +48,35 @@ test('休止中なら、cron が1本も無くてよい', (t) => {
     assert.deepEqual(check(t, { restingSince: '2027-01-02', weekly: off(WEEKLY_ON), daily: off(DAILY_ON) }), []);
 });
 
-test('休止中と書いていないのに週次の cron が無ければ落とす', (t) => {
-    // うっかり消した場合がこれ。休止中と区別できないまま通すと、静かに止まる。
+test('休止中と書いていないのに cron が1本も無ければ、どちらのワークフローでも落とす', (t) => {
+    // うっかり消した場合も、片方だけ戻して再開した場合もこれ。休止中と区別できないまま通すと、静かに止まる。
     assert.deepEqual(check(t, { weekly: off(WEEKLY_ON), daily: DAILY_ON }), ['error SCHEDULE_MISMATCH weekly.yml']);
+    assert.deepEqual(check(t, { weekly: WEEKLY_ON, daily: off(DAILY_ON) }), ['error SCHEDULE_MISMATCH daily-notify.yml']);
+});
+
+test('予定の行の字下げがずれていたら、本数が合っていても落とす', (t) => {
+    // GitHub はファイルごと読めなくなる。「#」だけを消して再開すると、空白が1つ残ってこの形になる。
+    const hashOnly = (lines) => lines.map((l) => ` ${l}`);
+    const broken = ['error SCHEDULE_BROKEN weekly.yml', 'error SCHEDULE_BROKEN daily-notify.yml'];
+    for (const restingSince of [null, '2027-01-02']) {
+        assert.deepEqual(check(t, { restingSince, weekly: hashOnly(WEEKLY_ON), daily: hashOnly(DAILY_ON) }), broken);
+        // cron の行だけ、schedule: の行だけを戻した
+        assert.deepEqual(check(t, { restingSince, weekly: WEEKLY_ON.slice(1), daily: DAILY_ON.slice(0, 1) }), broken);
+        // 1行だけずれた
+        assert.deepEqual(check(t, { restingSince, weekly: hashOnly(WEEKLY_ON), daily: [...DAILY_ON.slice(0, 2), ` ${DAILY_ON[2]}`] }), broken);
+    }
+});
+
+test('予定のあいだにコメントや空行があっても、そのまま数える', (t) => {
+    const daily = [DAILY_ON[0], '    # 朝', DAILY_ON[1], '', '    # 夜', DAILY_ON[2]];
+    assert.deepEqual(check(t, { weekly: WEEKLY_ON.map((l) => `${l}\r`), daily }), []);
+});
+
+test('手で動かす入口が消えたら、休んでいても動かしていても落とす', (t) => {
+    // 休止中は、ここが動かす唯一の方法である。
+    const gone = ['error NO_MANUAL_START weekly.yml', 'error NO_MANUAL_START daily-notify.yml'];
+    assert.deepEqual(check(t, { restingSince: '2027-01-02', manual: '' }), gone);
+    assert.deepEqual(check(t, { weekly: WEEKLY_ON, daily: DAILY_ON, manual: '  # workflow_dispatch:' }), gone);
 });
 
 test('休止中と書いてあるのに cron が残っていれば、どちらのワークフローでも落とす', (t) => {

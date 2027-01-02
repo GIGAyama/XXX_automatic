@@ -119,8 +119,11 @@ export const BREAKS = [
     {
         id: 'SCHEDULE_MISMATCH',
         file: '.github/workflows/weekly.yml',
-        apply: (s) => s.replace(/^( *)(# *)?(- cron:)/m, (_, indent, off, cron) => indent + (off ? '' : '# ') + cron),
+        apply: (s) => s.replace(/^ {2}(# )?schedule:\n {2}(?:# )? {2}- cron: .*\n/m, (rows, off) =>
+            off ? rows.replaceAll('  # ', '  ') : rows.replace(/^ {2}/gm, '  # ')),
     },
+    { id: 'SCHEDULE_BROKEN', file: '.github/workflows/daily-notify.yml', apply: (s) => s.replace(/^ {2}(?:# )?schedule:/m, '   schedule:') },
+    { id: 'NO_MANUAL_START', file: '.github/workflows/weekly.yml', apply: (s) => s.replace(/^ {2}workflow_dispatch:/m, '  workflow_call:') },
     {
         id: 'SLOT_NOT_NOTIFIED',
         file: 'config/slots.json',

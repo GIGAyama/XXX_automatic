@@ -75,15 +75,22 @@ test('今週ぶんが無いとき、動かしているなら知らせ、休止�
 
     const slotsFile = path.join(dir, 'config/slots.json');
     const slots = JSON.parse(fs.readFileSync(slotsFile, 'utf8'));
-    const run = (restingSince) => {
+    const run = (restingSince, ...more) => {
         fs.writeFileSync(slotsFile, JSON.stringify({ ...slots, restingSince }));
-        return execFileSync(process.execPath, ['scripts/notify-daily.mjs', '--dry-run'], { cwd: dir, encoding: 'utf8' });
+        return execFileSync(process.execPath, ['scripts/notify-daily.mjs', '--dry-run', ...more], { cwd: dir, encoding: 'utf8' });
     };
 
     assert.match(run(null), /今週ぶんの下書きがありません/);
     const resting = run('2027-01-02');
     assert.match(resting, /休止中です（2027-01-02 から）/);
     assert.doesNotMatch(resting, /タイトル|失敗/);
+
+    // 下書きがある日に手で動かしたとき。立たないかもしれない「あすの知らせ」を約束しない
+    fs.mkdirSync(path.join(dir, 'data/queue'), { recursive: true });
+    fs.writeFileSync(path.join(dir, 'data/queue/2026-W33.json'), JSON.stringify({ posts: [{ date: '2026-08-10', text: '本文' }] }));
+    const notice = run('2026-08-01', '--date', '2026-08-10');
+    assert.match(notice, /次の知らせが立つと、この Issue は自動で閉じます/);
+    assert.doesNotMatch(notice, /あすの知らせ/);
 });
 
 /* ── テストが、本物の通知を走らせない ─────────────────────────────
